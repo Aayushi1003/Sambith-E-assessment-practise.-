@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grade 10 Chemistry — end-of-year e-assessment</title>
+<meta name="claude:search" content="An interactive, fully auto-marked 100-mark MYP 5 (Grade 10) chemistry e-assessment covering acids and bases, equilibrium, the mole, redox and organic chemistry. Students answer beside built-in simulations and animated case-study videos, submit to receive their MYP grade instantly, and download a PDF report. Similar to an online end-of-year exam with an answer key for teachers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1120);--ink:light-dark(#151a30,#e8ebf6);--mut:light-dark(#596079,#a1a8c3);--card:light-dark(#f3f5fa,#151a2c);--card2:light-dark(#ffffff,#1a2036);--line:light-dark(#dce0eb,#2b3354);--tint:light-dark(#fff6e3,#2a2310);--deep:#141a3c;--acc:#ff5a36;--A:#2f6fdb;--B:#8b4fd6;--C:#0e9488;--D:#e07a10;--ok:#1f9d55;--bad:#d64545}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.sora{font-family:Sora,system-ui,sans-serif;line-height:1.1;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+pre,.scroll{overflow-x:auto}sub,sup{line-height:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--deep);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:center;padding-top:40px;padding-bottom:36px}
+.hero h1{font-size:clamp(32px,5vw,50px);font-weight:700;letter-spacing:-.01em}
+.hero .sub{color:#c9cdf0;font-size:18px;margin:14px 0 20px;max-width:56ch}
+.facts{display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:22px;color:#e3e6ff}
+.facts b{font:700 26px Sora;color:#fff;display:block}
+.facts div{min-width:88px}
+.who{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:10px;max-width:620px}
+.who input{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:11px 12px;color:#fff;font-size:16px;min-height:46px}
+.who input::placeholder{color:#aab0da}
+.btn{border:0;border-radius:10px;padding:11px 18px;min-height:46px;font-weight:700;background:var(--acc);color:#fff}
+.btn.ghost{background:transparent;border:1px solid currentColor}
+.btn.sm{min-height:38px;padding:7px 13px;font-size:15px}
+.ind{height:10px;background:linear-gradient(90deg,#d7191c,#f0502a,#f88d2b,#fdae3a,#fee050,#d9ef5a,#5cc05a,#2ca58d,#2b83ba,#3a5fcd,#4b3fb0,#5e2a96,#4a1670)}
+.heroart svg{width:100%;height:auto;display:block}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.heroart{order:-1;max-width:420px}.who{grid-template-columns:1fr 1fr}.who .btn{grid-column:1/-1}}
+</style>
+<header class="hero">
+ <div class="wrap">
+  <div>
+   <h1>Grade 10 Chemistry: end-of-year e-assessment</h1>
+   <p class="sub">MYP 5 · all five units of the long-term plan. Every question is marked automatically, and you see your MYP grade the moment you submit.</p>
+   <div class="facts">
+    <div><b>100</b>marks</div><div><b>5</b>units</div><div><b>2 h</b>suggested time</div><div><b>A–D</b>all criteria</div>
+   </div>
+   <div class="who">
+    <input id="sName" placeholder="Student name" autocomplete="off" aria-label="Student name">
+    <input id="sClass" placeholder="Class / section" autocomplete="off" aria-label="Class">
+    <button class="btn" id="begin">Begin paper</button>
+   </div>
+  </div>
+  <div class="heroart" aria-hidden="true">
+   <svg viewBox="0 0 520 360">
+    <defs>
+     <linearGradient id="uiG" x1="0" x2="1"><stop offset="0" stop-color="#e33b2a"/><stop offset=".3" stop-color="#fdb53a"/><stop offset=".5" stop-color="#6cc55a"/><stop offset=".75" stop-color="#2b83ba"/><stop offset="1" stop-color="#5e2a96"/></linearGradient>
+     <linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".5" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity=".2"/></linearGradient>
+     <radialGradient id="ba" cx=".35" cy=".3"><stop offset="0" stop-color="#ffd2c4"/><stop offset="1" stop-color="#ff5a36"/></radialGradient>
+    </defs>
+    <ellipse cx="260" cy="330" rx="230" ry="16" fill="#0b0f26"/>
+    <!-- conical flask -->
+    <path d="M150 70 h56 v70 l70 150 q8 22 -16 26 h-164 q-24 -4 -16 -26 l70 -150z" fill="rgba(255,255,255,.07)" stroke="#cfd4ff" stroke-width="3"/>
+    <path d="M115 232 h126 l20 44 q6 16 -12 18 h-142 q-18 -2 -12 -18z" fill="url(#uiG)" opacity=".95"/>
+    <path d="M150 70 h56 v70 l70 150 q8 22 -16 26 h-164 q-24 -4 -16 -26 l70 -150z" fill="url(#gl)"/>
+    <circle cx="150" cy="255" r="5" fill="#fff" opacity=".6"/><circle cx="196" cy="246" r="3.5" fill="#fff" opacity=".5"/><circle cx="222" cy="262" r="4" fill="#fff" opacity=".45"/>
+    <!-- equilibrium arrows -->
+    <g stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"><path d="M300 150 h70 l-14 -10"/><path d="M370 168 h-70 l14 10"/></g>
+    <!-- balloon mole -->
+    <path d="M430 118 q-2 40 6 70 q10 40 -14 120" stroke="#cfd4ff" stroke-width="2" fill="none"/>
+    <ellipse cx="430" cy="80" rx="52" ry="60" fill="url(#ba)"/>
+    <text x="430" y="76" fill="#fff" font-family="Sora" font-weight="700" font-size="21" text-anchor="middle">1 mol</text>
+    <text x="430" y="100" fill="#fff" font-family="Source Sans 3" font-size="15" text-anchor="middle">22.7 dm³</text>
+    <!-- molecules -->
+    <g font-family="Sora" font-size="13" font-weight="700" text-anchor="middle">
+     <circle cx="330" cy="70" r="17" fill="#3a5fcd"/><circle cx="356" cy="70" r="17" fill="#3a5fcd"/><text x="343" y="75" fill="#fff">N₂</text>
+     <circle cx="340" cy="250" r="20" fill="#e9eaf5"/><circle cx="322" cy="266" r="10" fill="#fff"/><circle cx="360" cy="266" r="10" fill="#fff"/><circle cx="340" cy="228" r="10" fill="#fff"/><text x="340" y="255" fill="#141a3c">NH₃</text>
+    </g>
+   </svg>
+  </div>
+ </div>
+ <div class="ind"></div>
+</header>
+
+<style>
+.nav{position:sticky;top:0;z-index:20;background:light-dark(rgba(255,255,255,.94),rgba(13,17,32,.94));backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:8px;min-height:58px}
+.nav .scroll{display:flex;gap:4px;flex:1;white-space:nowrap}
+.nav a{flex:none;color:var(--ink);text-decoration:none;padding:8px 11px;border-radius:8px;font-weight:600;font-size:15px}
+.nav a:hover{background:var(--card)}
+.nav a i{font-style:normal;color:var(--mut);font-weight:400;margin-left:4px}
+.timer{font:600 15px Sora;color:var(--mut);white-space:nowrap}
+.tbtn{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:7px 12px;min-height:40px;font-weight:600;font-size:15px}
+body.teacher .tbtn{background:var(--D);color:#fff;border-color:var(--D)}
+@media(max-width:600px){.timer{display:none}}
+</style>
+<nav class="nav" aria-label="Sections">
+ <div class="wrap">
+  <div class="scroll">
+   <a href="#info">Instructions</a>
+   <a href="#t1">1 Acids<i>26</i></a>
+   <a href="#t2">2 Equilibrium<i>14</i></a>
+   <a href="#t3">3 Counting<i>20</i></a>
+   <a href="#t4">4 Redox<i>22</i></a>
+   <a href="#t5">5 Organic<i>18</i></a>
+   <a href="#summary">Submit</a>
+  </div>
+  <span class="timer" id="timer">Not started</span>
+  <button class="tbtn" id="tBtn">Teacher</button>
+ </div>
+</nav>
+
+<style>
+.info{padding:34px 0 10px}
+.info .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px}
+.info h2{font-size:26px;margin-bottom:12px}
+.info ol{padding-left:20px;margin:0}.info li{margin:5px 0}
+.dist{display:grid;gap:9px;margin-top:6px}
+.dist .row{display:grid;grid-template-columns:150px minmax(0,1fr) 40px;gap:10px;align-items:center;font-size:15px}
+.dist .bar{height:14px;border-radius:7px;background:var(--card);overflow:hidden}
+.dist .bar span{display:block;height:100%}
+.ds{background:var(--card);border-radius:14px;padding:16px 18px;margin-top:18px}
+.ds h3{font-size:17px;margin-bottom:8px}
+.ar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:8px 0}
+.ar div{background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:6px;text-align:center;font-size:14px}
+.ar b{display:block;font:700 17px Sora}
+@media(max-width:820px){.info .wrap{grid-template-columns:1fr}.dist .row{grid-template-columns:110px minmax(0,1fr) 34px}}
+</style>
+<section class="info" id="info">
+ <div class="wrap">
+  <div>
+   <h2>Instructions</h2>
+   <ol>
+    <li>Type your name and class, then press <b>Begin paper</b>. Answer <b>all</b> questions; marks are shown in brackets.</li>
+    <li>Every question is marked automatically: choose options, select from lists, put steps in order, or type a number.</li>
+    <li>Type numbers only (units are given). For very large or small numbers type, for example, <b>6.02e23</b> or <b>6.02×10^23</b>.</li>
+    <li>Use the simulations and watch each case-study video when a question tells you to.</li>
+    <li>Answers save automatically in this browser. When you have finished, press <b>Submit paper</b> at the end. You will see your grade straight away and can download a PDF report.</li>
+   </ol>
+   <div class="ds" id="datasheet">
+    <h3>Data sheet</h3>
+    Avogadro constant, N<sub>A</sub> = 6.02 × 10<sup>23</sup> mol<sup>−1</sup> · Molar volume of an ideal gas at STP (273 K, 100 kPa) = 22.7 dm<sup>3</sup> mol<sup>−1</sup> · pH = −log<sub>10</sub>[H<sup>+</sup>]
+    <div class="ar">
+     <div><b>H</b>1.01</div><div><b>C</b>12.01</div><div><b>N</b>14.01</div><div><b>O</b>16.00</div><div><b>Na</b>22.99</div>
+     <div><b>Mg</b>24.31</div><div><b>S</b>32.07</div><div><b>Cl</b>35.45</div><div><b>Ca</b>40.08</div><div><b>Cu</b>63.55</div>
+    </div>
+    <small>Relative atomic masses, A<sub>r</sub></small>
+   </div>
+  </div>
+  <div>
+   <h2>Marks by criterion</h2>
+   <div class="dist" id="distC"></div>
+   <h2 style="margin-top:26px">Marks by topic</h2>
+   <div class="dist" id="distT"></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.topic{margin-top:34px}
+.th{color:#fff;padding:30px 0 26px}
+.th .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:end;justify-content:space-between}
+.th h2{font-size:clamp(28px,4vw,42px)}
+.th p{margin:8px 0 0;color:rgba(255,255,255,.85);max-width:70ch}
+.th .tm{font:700 40px Sora;line-height:1}.th .tm small{display:block;font:600 14px "Source Sans 3";opacity:.8;text-align:right}
+.tb{padding:8px 0 10px}
+#t1 .th{background:#b8361f}#t2 .th{background:#5b35a8}#t3 .th{background:#1d4fb0}#t4 .th{background:#0d6467}#t5 .th{background:#7a4a12}
+</style>
+<main>
+ <section class="topic" id="t1"><div class="th"><div class="wrap"><div><h2>Unit 1 · pHun at the endpoint</h2><p>Acids, bases, reactions of acids, pH, neutralisation, titration, and applications such as antacids and fertilisers.</p></div><div class="tm">26<small>marks</small></div></div></div><div class="wrap tb" data-sec="1"></div></section>
+ <section class="topic" id="t2"><div class="th"><div class="wrap"><div><h2>Unit 2 · How far?</h2><p>Reversible reactions, dynamic equilibrium and position of equilibrium; the carbon cycle as an Earth-scale equilibrium.</p></div><div class="tm">14<small>marks</small></div></div></div><div class="wrap tb" data-sec="2"></div></section>
+ <section class="topic" id="t3"><div class="th"><div class="wrap"><div><h2>Unit 3 · Let's Count</h2><p>Counting particles, moles, empirical and molecular formulae, limiting and excess reagents, percentage yield.</p></div><div class="tm">20<small>marks</small></div></div></div><div class="wrap tb" data-sec="3"></div></section>
+ <section class="topic" id="t4"><div class="th"><div class="wrap"><div><h2>Unit 4 · Redox</h2><p>Oxidation and reduction, oxidation numbers, half-equations, reactivity series, cells and electrolysis, corrosion and recycling metals.</p></div><div class="tm">22<small>marks</small></div></div></div><div class="wrap tb" data-sec="4"></div></section>
+ <section class="topic" id="t5"><div class="th"><div class="wrap"><div><h2>Unit 5 · Organic</h2><p>Crude oil and refining, homologous series, functional groups, IUPAC names, alkanes to esters, polymers and plastics.</p></div><div class="tm">18<small>marks</small></div></div></div><div class="wrap tb" data-sec="5"></div></section>
+</main>
+
+<style>
+.q{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin:20px 0}
+.qh{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:6px}
+.qn{font:700 22px Sora}
+.qh h3{font-size:18px;font-weight:600}
+.cr{font:600 12.5px Sora;color:#fff;border-radius:20px;padding:3px 10px}
+.cA{background:var(--A)}.cB{background:var(--B)}.cC{background:var(--C)}.cD{background:var(--D)}
+.mk{margin-left:auto;color:var(--mut);font-weight:600}
+.stem{margin:8px 0 4px}
+.stem .eq,.eq{font-weight:600;background:var(--card);border-radius:8px;padding:8px 12px;display:inline-block;margin:6px 0}
+.part{border-top:1px dashed var(--line);padding:14px 0 6px;margin-top:10px}
+.pq{display:flex;gap:10px;align-items:baseline}.pq>div{flex:1}.pl{font-family:Sora}.pm{color:var(--mut);font-weight:600;white-space:nowrap}
+.opts label{display:flex;gap:12px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin:7px 0;cursor:pointer;min-height:46px;background:var(--bg)}
+.opts label:has(input:checked){border-color:var(--A);background:light-dark(#eef4ff,#1a2a4f)}
+.opts input{width:18px;height:18px;accent-color:var(--A);flex:none}
+.ol{font:700 14px Sora;color:var(--mut)}
+.drops{display:grid;gap:8px;margin-top:8px}
+.dr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:10px;align-items:center;background:var(--card);border-radius:10px;padding:8px 12px}
+select,.num input,textarea,.cells input{background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:9px 10px;font-size:16px;min-height:44px;width:100%}
+textarea{display:block;margin-top:8px;resize:vertical;line-height:1.45}
+.num{display:flex;gap:10px;align-items:center;margin-top:8px;max-width:420px}.u{color:var(--mut);white-space:nowrap}
+.work{font-size:15px!important;min-height:38px!important;opacity:.9}
+.cells table{border-collapse:collapse;width:100%;max-width:560px;margin-top:8px}
+.cells td,.cells th{border:1px solid var(--line);padding:6px 10px;text-align:left;font-size:15.5px}
+.ord{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:7px}
+.ord li{display:flex;gap:10px;align-items:center;background:var(--card);border-radius:10px;padding:7px 10px;font-weight:600}
+.ord li b{font-family:Sora;color:var(--mut);width:22px}.ord li span{flex:1}
+.ord button{width:40px;height:40px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-size:18px}
+.ms{display:none;margin-top:12px;background:var(--tint);border-radius:10px;padding:12px 14px;font-size:15.5px}
+body.teacher .ms{display:block}
+.msh{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-bottom:6px}
+.msh input{width:64px;min-height:38px;padding:4px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.auto{font-weight:700}.auto.ok{color:var(--ok)}.auto.no{color:var(--bad)}
+.ms ul{margin:4px 0;padding-left:20px}
+.case{background:var(--card);border-radius:14px;padding:16px 18px;margin:18px 0}
+.case h4{font:600 16px Sora;margin:0 0 6px}
+@media(max-width:600px){.q{padding:16px 14px}.dr{grid-template-columns:1fr}}
+</style>
+
+<style>
+.sim{background:var(--card);border-radius:18px;padding:18px;margin:24px 0;border:1px solid var(--line)}
+.simh{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;margin-bottom:10px}
+.simh h3{font-size:19px}.tag{font:600 12px Sora;background:var(--deep);color:#fff;border-radius:20px;padding:3px 10px}
+.simh p{margin:0;color:var(--mut);font-size:15.5px;flex-basis:100%}
+.cv{width:100%;display:block;border-radius:12px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:10px 0}
+.seg{display:inline-flex;flex-wrap:wrap;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:3px;gap:3px}
+.seg button{border:0;background:none;border-radius:7px;padding:7px 11px;min-height:38px;font-weight:600;font-size:15px}
+.seg button.on{background:var(--deep);color:#fff}
+.rg{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600}
+.rg input{width:min(220px,48vw);accent-color:var(--acc);height:30px}
+.rg output{font:600 15px Sora;min-width:72px}
+.hint{color:var(--mut);font-size:14.5px}
+.read{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-top:10px}
+.read div{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:8px 11px;font-size:14px;color:var(--mut)}
+.read b{display:block;font:700 19px Sora;color:var(--ink)}
+.sbtn{border:1px solid var(--line);background:var(--card2);border-radius:9px;padding:8px 13px;min-height:42px;font-weight:600;font-size:15px}
+.sbtn.pri{background:var(--deep);color:#fff;border-color:var(--deep)}
+.sbtn.on{background:var(--C);color:#fff;border-color:var(--C)}
+.meters{display:grid;gap:8px;margin-top:10px}
+.meter{display:grid;grid-template-columns:150px minmax(0,1fr) 64px;gap:10px;align-items:center;font-size:15px;font-weight:600}
+.meter .bar{height:16px;background:var(--bg);border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.meter .bar span{display:block;height:100%;border-radius:9px;transition:width .25s}
+.meter output{font-family:Sora;text-align:right}
+.verdict{margin-top:10px;font-weight:600}
+table.res{border-collapse:collapse;width:100%;margin-top:10px;font-size:15px;background:var(--card2)}
+table.res th,table.res td{border:1px solid var(--line);padding:6px 9px;text-align:center}
+@media(max-width:600px){.meter{grid-template-columns:100px minmax(0,1fr) 54px}}
+</style>
+
+<style>
+.ptrow{display:flex;flex-wrap:wrap;gap:8px}
+.el{width:64px;height:64px;border-radius:10px;border:2px solid var(--line);background:var(--card2);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.el small{font-size:12px;color:var(--mut)}.el b{font:700 22px Sora;margin-top:3px}
+.el.on{border-color:var(--acc);background:light-dark(#fff0ea,#3a1d14)}
+.oxcard{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:12px}
+.oxcard dl{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 10px;margin:0;font-size:15.5px}.oxcard dt{color:var(--mut)}.oxcard dd{margin:0;font-weight:600}
+.trend{position:relative;height:30px;margin-top:12px;border-radius:15px;background:linear-gradient(90deg,#3a5fcd,#2ca58d 45%,#f88d2b 60%,#d7191c);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:0 12px;font:600 13px Sora}
+.trend i{position:absolute;top:-6px;width:4px;height:42px;background:var(--ink);border-radius:2px;transition:left .3s}
+@media(max-width:600px){.oxcard{grid-template-columns:1fr}.oxcard dl{grid-template-columns:1fr}}
+</style>
+
+<style>
+.vid{background:#0a0d1c;border-radius:18px;overflow:hidden;margin:24px 0;color:#fff}
+.vtop{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;padding:14px 18px 10px}
+.vtop h3{font-size:19px}.vtop .tag{background:var(--D)}
+.vtop p{margin:0;color:#b9bfdc;font-size:15px;flex-basis:100%}
+.vstage{position:relative}
+.vbig{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;border:0;background:rgba(255,90,54,.92);color:#fff;font-size:30px;display:grid;place-items:center}
+.vbig[hidden]{display:none}
+.vcap{min-height:78px;padding:12px 18px;font-size:17.5px;line-height:1.45;background:#121733;border-top:1px solid #262d55}
+.vctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 14px 14px;background:#121733}
+.vctl button{background:#252c57;border:0;color:#fff;border-radius:9px;padding:8px 13px;min-height:42px;font-weight:600;font-size:15px}
+.vctl button.on{background:var(--D)}
+.vctl input[type=range]{flex:1;min-width:140px;accent-color:var(--acc);height:30px}
+.vctl time{font:600 14px Sora;color:#c9cdf0;white-space:nowrap}
+.chap{display:flex;gap:6px;padding:0 14px 14px;background:#121733;overflow-x:auto}
+.chap button{flex:none;background:#1c2246;border:1px solid #2e3666;color:#c9cdf0;border-radius:20px;padding:6px 12px;font-size:14px;min-height:36px}
+.chap button.on{background:#fff;color:#141a3c}
+.vnote{font-size:13.5px;color:#8d94bd;padding:0 18px 14px;background:#121733}
+</style>
+
+<style>
+.summary{background:var(--deep);color:#fff;margin-top:44px;padding:40px 0 50px}
+.summary h2{font-size:clamp(28px,4vw,40px);margin-bottom:8px}
+.summary .lead{color:#c9cdf0;margin:0 0 22px;max-width:70ch}
+.sgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px}
+.sgrid table{width:100%;border-collapse:collapse;background:rgba(255,255,255,.05);border-radius:12px;overflow:hidden}
+.sgrid th,.sgrid td{padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.12);text-align:left;font-size:15.5px}
+.sgrid td.n{font:600 16px Sora;text-align:right}
+.lvl{display:inline-block;min-width:36px;text-align:center;border-radius:8px;padding:2px 8px;font:700 15px Sora;background:#fff;color:var(--deep)}
+.sact{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.sact .btn.ghost{color:#fff}
+.code{width:100%;min-height:90px;margin-top:12px;background:rgba(255,255,255,.07);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:10px;font:13px/1.4 ui-monospace,monospace}
+.prog{display:grid;gap:8px}
+.prog .row{display:grid;grid-template-columns:140px minmax(0,1fr) 58px;gap:10px;align-items:center;font-size:15px}
+.prog .bar{height:12px;border-radius:6px;background:rgba(255,255,255,.12);overflow:hidden}.prog .bar span{display:block;height:100%;background:var(--acc)}
+.res{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:stretch}.gcard{background:var(--acc);border-radius:18px;padding:20px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}.gcard span{font:600 16px Sora}.gcard b{font:700 96px/1 Sora;margin:6px 0}.gcard small{font-size:16px}@media(max-width:700px){.res{grid-template-columns:1fr}}.score{font:700 13px Sora;border-radius:20px;padding:3px 10px;background:var(--card);color:var(--ink);border:1px solid var(--line)}.score.full{background:var(--ok);color:#fff;border-color:var(--ok)}.score.zero{background:var(--bad);color:#fff;border-color:var(--bad)}.multi label{display:flex;gap:12px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin:7px 0;cursor:pointer;min-height:46px;background:var(--bg)}.multi label:has(input:checked){border-color:var(--C);background:light-dark(#e8f7f5,#12302d)}.multi input{width:18px;height:18px;accent-color:var(--C);flex:none}#crit{width:100%;border-collapse:collapse;background:rgba(255,255,255,.05);border-radius:12px}#crit th,#crit td{padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.12);text-align:left;font-size:16px}#crit td.n{font:600 16px Sora;text-align:right}.tonly{display:none}body.teacher .tonly{display:block}body.teacher .sonly{display:none}
+@media(max-width:820px){.sgrid{grid-template-columns:1fr}}
+.modal{position:fixed;inset:0;background:rgba(5,8,20,.6);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal.on{display:flex}
+.mbox{background:var(--bg);color:var(--ink);border-radius:16px;padding:22px;max-width:460px;width:100%}
+.mbox h3{font-size:20px;margin-bottom:8px}
+.mbox input{width:100%;min-height:46px;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--card);margin:8px 0}
+.mrow{display:flex;gap:10px;justify-content:flex-end;margin-top:10px}
+.mrow .ghost{color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--deep);color:#fff;padding:10px 16px;border-radius:10px;z-index:60;font-weight:600;display:none}
+footer{padding:18px 0 30px;color:var(--mut);font-size:14px}
+</style>
+<section class="summary" id="summary">
+ <div class="wrap">
+  <h2 id="sumH">Submit your paper</h2>
+  <div id="pre">
+   <p class="lead">Check the progress bars. Unanswered parts score zero. Once you submit, your answers are locked and your grade appears here.</p>
+   <div class="sgrid"><div class="prog" id="prog"></div><div><div class="sact"><button class="btn" id="submit">Submit paper</button></div></div></div>
+  </div>
+  <div id="post" hidden>
+   <div class="res">
+    <div class="gcard"><span>MYP grade</span><b id="gBig">–</b><small id="gTot"></small></div>
+    <div><table id="crit"></table></div>
+   </div>
+   <div class="prog" id="tprog" style="margin-top:22px"></div>
+   <div class="sact"><button class="btn" id="pdfBtn">Download PDF report</button></div>
+   <p class="lead" id="pdfMsg" style="margin-top:10px;font-size:15px"></p>
+  </div>
+  <div class="tonly"><div class="sact"><button class="btn ghost" id="resetBtn">Clear paper (teacher)</button></div></div>
+ </div>
+</section>
+<footer><div class="wrap">MYP 5 Chemistry · Academic session 2026–27. Levels and grades are calculated automatically and are indicative. Case-study videos are simplified animations made for this assessment; figures are rounded estimates.</div></footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="mbox"><h3 id="mT"></h3><div id="mB"></div><div class="mrow"><button class="btn ghost sm" id="mNo">Cancel</button><button class="btn sm" id="mYes">OK</button></div></div></div>
+<div class="toast" id="toast"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const ease=p=>p<.5?2*p*p:1-((-2*p+2)**2)/2;
+const KEY='fhs-g10-chem-eoy-v1', PASS='FHS-teacher';
+let S={info:{},ans:{},locked:false,start:null,sub:null};
+try{const t=localStorage.getItem(KEY);if(t)Object.assign(S,JSON.parse(t));}catch(e){}
+S.ans=S.ans||{};S.info=S.info||{};
+let teacher=false;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){};refresh();};
+const dark=()=>{const t=document.documentElement.dataset.theme;if(t==='dark')return true;if(t==='light')return false;return matchMedia('(prefers-color-scheme: dark)').matches};
+const P=()=>dark()?{bg:'#11162a',bg2:'#1a2038',ink:'#e8ebf6',mut:'#9aa1bd',line:'#323b60',glass:'rgba(190,210,255,.14)',glassE:'rgba(200,215,255,.55)',bench:'#232a48'}:{bg:'#eef1f8',bg2:'#ffffff',ink:'#151a30',mut:'#5b6178',line:'#c6cde0',glass:'rgba(140,170,220,.16)',glassE:'rgba(70,90,140,.55)',bench:'#d8deec'};
+function seeded(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+function sciT(x,d=2){if(!isFinite(x)||x===0)return '0';let e=Math.floor(Math.log10(Math.abs(x))),m=x/10**e;if(+m.toFixed(d)>=10){m/=10;e++}return m.toFixed(d)+' × 10'+String(e).split('').map(c=>SUP[c]).join('')}
+function sciH(x,d=2){if(!isFinite(x)||x===0)return '0';let e=Math.floor(Math.log10(Math.abs(x))),m=x/10**e;if(+m.toFixed(d)>=10){m/=10;e++}return `${m.toFixed(d)} × 10<sup>${e}</sup>`}
+function parseNum(s){if(s==null)return NaN;s=String(s).trim();if(!s)return NaN;
+ s=s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g,m=>'^'+m.split('').map(c=>({'⁰':0,'¹':1,'²':2,'³':3,'⁴':4,'⁵':5,'⁶':6,'⁷':7,'⁸':8,'⁹':9,'⁻':'-'}[c])).join(''));
+ s=s.replace(/\s+/g,'').replace(/[−–]/g,'-').replace(/,/g,'').replace(/\^\^/g,'^').replace(/[×xX*·]/g,'*').replace(/(cm3|dm3|mol|kwh|g|kg|v|%|°c|cm³|dm³)+$/i,'');
+ let m=s.match(/^([-+]?\d*\.?\d+)\*10\^?\(?([-+]?\d+)\)?$/);if(m)return parseFloat(m[1])*10**parseInt(m[2]);
+ m=s.match(/^10\^\(?([-+]?\d+)\)?$/);if(m)return 10**parseInt(m[1]);
+ if(/^[-+]?\d*\.?\d+(e[-+]?\d+)?$/i.test(s))return parseFloat(s);return NaN}
+const rng=(lo,hi,mk=1)=>v=>v>=lo&&v<=hi?mk:0;
+function titrConcordant(){const t=(S.ans.titr||[]).slice(1).map(r=>+(r.f-r.i).toFixed(2));for(let i=0;i<t.length;i++)for(let j=i+1;j<t.length;j++)if(Math.abs(t[i]-t[j])<=0.1001)return true;return false}
+const IVDV=['independent variable','dependent variable','control variable'];
+const SHIFT=['shifts left (towards CO + H₂)','shifts right (towards CH₃OH)','no shift'];
+const SALTS=['zinc chloride','zinc sulfate','copper(II) sulfate','copper(II) chloride','calcium nitrate','calcium carbonate','potassium sulfate','potassium nitrate'];
+
+/* ================= QUESTION BANK ================= */
+const SECS={
+1:[
+ {b:'q',q:{id:'a1',crit:'A',title:'Acids, bases and their uses',parts:[
+  {id:'a',t:'mcq',mk:1,q:'According to the Brønsted–Lowry theory, an acid is a…',opts:['proton (H⁺) donor','proton (H⁺) acceptor','substance that produces OH⁻ ions in water','substance that turns universal indicator blue'],ans:0},
+  {id:'b',t:'mcq',mk:1,q:'Solution X has pH 3 and solution Y has pH 5. Compared with Y, the hydrogen ion concentration in X is…',opts:['2 times greater','20 times greater','100 times greater','100 times smaller'],ans:2,ms:'Each pH unit is a factor of 10, so two units = 100×.'},
+  {id:'c',t:'mcq',mk:1,q:'Ammonium nitrate fertiliser is made by reacting…',opts:['ammonia with nitric acid','ammonia with sulfuric acid','nitrogen with nitric acid','ammonium chloride with sodium nitrate'],ans:0}]}},
+ {b:'sim',f:'hcl',title:'Reactions of hydrochloric acid',p:'Add each substance to dilute hydrochloric acid. Watch what happens, test any gas, and read the general equation.'},
+ {b:'q',q:{id:'a2',crit:'A',title:'Naming salts',stem:'Apply the patterns from the bench to other acids. Hydrochloric acid gives chlorides, sulfuric acid gives sulfates and nitric acid gives nitrates.',parts:[
+  {id:'a',t:'drop',mk:3,q:'Name the salt formed in each reaction.',opts:SALTS,rows:[{l:'zinc + hydrochloric acid',ans:0},{l:'copper(II) oxide + sulfuric acid',ans:2},{l:'calcium carbonate + nitric acid',ans:4},{l:'potassium hydroxide + sulfuric acid',ans:6}],scale:[0,0,1,2,3]}]}},
+ {b:'sim',f:'acid',title:'Strong vs weak acid lab',p:'Compare hydrochloric acid and ethanoic acid at the same concentrations: pH, conductivity and particles.'},
+ {b:'q',q:{id:'a3',crit:'A',title:'pH calculations',parts:[
+  {id:'a',t:'num',mk:1,q:'Calculate the pH of 0.010 mol dm⁻³ hydrochloric acid.',unit:'',check:rng(1.98,2.02),ms:'pH = −log(0.010) = 2.00'},
+  {id:'b',t:'num',mk:1,q:'A solution has [H⁺] = 3.2 × 10⁻⁵ mol dm⁻³. Calculate its pH to two decimal places.',unit:'',check:rng(4.48,4.51),ms:'pH = −log(3.2 × 10⁻⁵) = 4.49'}]}},
+ {b:'q',q:{id:'a4',crit:'A',title:'Antacids',parts:[
+  {id:'a',t:'mcq',mk:1,q:'Indigestion is caused by excess hydrochloric acid in the stomach. Which explains how an antacid containing magnesium hydroxide works?',opts:['It neutralises the excess acid: Mg(OH)₂ + 2HCl → MgCl₂ + 2H₂O','It dilutes the acid, so the pH falls','It reacts with the acid to release hydrogen gas','It is a catalyst that speeds up digestion'],ans:0}]}},
+ {b:'q',q:{id:'b5',crit:'B',title:'Design: which antacid neutralises the most acid?',stem:'A pharmacy sells three antacid brands, P, Q and R. A student plans to compare how much acid <b>one tablet</b> of each brand neutralises, by titrating a crushed tablet (with methyl orange) against 0.100 mol dm⁻³ hydrochloric acid.',parts:[
+  {id:'a',t:'mcq',mk:1,q:'Which is the best research question?',opts:['Which antacid is best?','How does the brand of antacid tablet (P, Q or R) affect the volume of 0.100 mol dm⁻³ HCl needed to neutralise one tablet?','Do antacids cure indigestion?','How does temperature affect antacids?'],ans:1},
+  {id:'b',t:'mcq',mk:1,q:'Which hypothesis is testable and supported by scientific reasoning?',opts:['Brand R will be best because it is the most expensive.','The brand that contains the most base (in moles) per tablet will need the largest volume of HCl, because each mole of base neutralises a fixed amount of H⁺.','All brands will need the same volume, because they are all antacids.','The largest tablet will need the least acid, because it dissolves slowly.'],ans:1},
+  {id:'c',t:'drop',mk:2,q:'Classify each variable.',opts:IVDV,rows:[{l:'Brand of tablet',ans:0},{l:'Volume of HCl added at the end-point',ans:1},{l:'Concentration of the HCl',ans:2},{l:'Indicator used',ans:2}],scale:[0,0,1,1,2]},
+  {id:'d',t:'order',mk:2,q:'Put the method steps in a logical order.',items:['Crush one tablet and transfer it to a conical flask with 25 cm³ of distilled water','Add three drops of methyl orange and swirl','Fill the burette with 0.100 mol dm⁻³ HCl and record the initial reading','Add acid while swirling, then drop by drop near the end-point, until yellow just turns orange','Record the final reading; repeat with more tablets of the same brand until titres are concordant'],init:[2,0,4,1,3]},
+  {id:'e',t:'multi',mk:2,q:'Select <b>all</b> the appropriate safety precautions.',opts:['Wear eye protection','Do not eat or taste the tablets in the laboratory','Fill the burette below eye level, using a funnel','Use concentrated hydrochloric acid so that fewer tablets are needed','Pipette the acid by mouth to measure it accurately'],ans:[0,1,2]},
+  {id:'f',t:'mcq',mk:1,q:'Which plan collects sufficient, reliable data?',opts:['One titration for each brand','At least three titrations per brand, continuing until two titres agree within 0.10 cm³','Ten titrations of brand P only','Two titrations of each brand, with a different indicator each time'],ans:1},
+  {id:'g',t:'mcq',mk:1,q:'How should the processed results be presented?',opts:['A line graph of volume against brand','A bar chart of the mean volume of HCl for each brand','A pie chart of the three volumes','A scatter graph of tablet mass against time'],ans:1}]}},
+ {b:'sim',f:'titr',title:'Virtual titration',p:'The flask holds 25.0 cm³ of sodium hydroxide (unknown concentration) with phenolphthalein; the burette holds 0.100 mol dm⁻³ HCl. Do one rough titration, then accurate ones. Results go into the table automatically.'},
+ {b:'q',q:{id:'c6',crit:'C',title:'Processing titration data',stem:'<span class="eq">HCl(aq) + NaOH(aq) → NaCl(aq) + H₂O(l)</span><br>Use <b>your own results</b> from the virtual titration.',parts:[
+  {id:'a',t:'titr',mk:1,q:'Concordant results: two accurate titres within 0.10 cm³ of each other (marked from your results table).',ms:'Two accurate titres within ±0.10 cm³; the end-point is at 20.00 cm³.'},
+  {id:'b',t:'num',mk:1,q:'Calculate the mean titre, using only concordant results.',unit:'cm³',check:rng(19.9,20.15),ms:'≈ 20.00 cm³'},
+  {id:'c',t:'num',sci:1,mk:1,q:'Calculate the amount of HCl, in mol, in the mean titre.',unit:'mol',check:rng(1.97e-3,2.03e-3),ms:'0.100 × 0.02000 = 2.00 × 10⁻³ mol'},
+  {id:'d',t:'num',sci:1,mk:1,q:'State the amount of NaOH, in mol, in the flask.',unit:'mol',check:rng(1.97e-3,2.03e-3),ms:'1 : 1 ratio → 2.00 × 10⁻³ mol'},
+  {id:'e',t:'num',mk:1,q:'Calculate the concentration of the sodium hydroxide.',unit:'mol dm⁻³',check:rng(.0788,.0812),ms:'2.00 × 10⁻³ ÷ 0.0250 = 0.0800 mol dm⁻³'},
+  {id:'f',t:'mcq',mk:1,q:'Which of these is a <b>random</b> error in a titration?',opts:['Judging the exact colour change at the end-point','The burette scale being printed 0.20 cm³ too high','The HCl really being 0.098 mol dm⁻³, not 0.100','Not rinsing the burette with acid before filling it'],ans:0},
+  {id:'g',t:'mcq',mk:1,q:'Which improvement best reduces that random error?',opts:['Use a larger conical flask','Add acid drop by drop near the end-point, swirling, over a white tile','Use a 100 cm³ measuring cylinder instead of a burette','Warm the flask before titrating'],ans:1}]}}
+],
+2:[
+ {b:'q',q:{id:'a7',crit:'A',title:'Dynamic equilibrium and Le Châtelier’s principle',parts:[
+  {id:'a',t:'mcq',mk:1,q:'Which statement about a reaction at dynamic equilibrium in a closed system is correct?',opts:['The concentrations of reactants and products are equal','The forward and reverse reactions have stopped','The forward and reverse rates are equal and concentrations stay constant','Equilibrium can only be reached by starting from the reactants'],ans:2},
+  {id:'b',t:'drop',mk:3,q:'Methanol is made by <span class="eq">CO(g) + 2H₂(g) ⇌ CH₃OH(g)  ΔH = −91 kJ mol⁻¹</span>. Predict the effect of each change on the position of equilibrium.',opts:SHIFT,rows:[{l:'The temperature is increased',ans:0},{l:'The pressure is increased',ans:1},{l:'A catalyst is added',ans:2}],scale:[0,1,2,3]}]}},
+ {b:'sim',f:'equil',title:'Equilibrium syringe: 2NO₂ ⇌ N₂O₄',p:'Brown NO₂ is in equilibrium with colourless N₂O₄ (ΔH = −57 kJ mol⁻¹ for the forward reaction). Change the temperature, push the plunger or inject NO₂, and watch the colour and the graph.'},
+ {b:'q',q:{id:'c8',crit:'C',title:'Interpreting the equilibrium simulation',parts:[
+  {id:'a',t:'mcq',mk:1,q:'At 25 °C the syringe is quickly pushed from 100 cm³ to 50 cm³. Which describes the graph?',opts:['[NO₂] stays constant because the equilibrium cannot change','[NO₂] jumps up, then falls gradually and levels off above its original value as the equilibrium shifts towards N₂O₄','[NO₂] falls immediately to zero','[NO₂] jumps up and keeps rising because the equilibrium shifts towards NO₂'],ans:1},
+  {id:'b',t:'mcq',mk:1,q:'Heating the mixture from 25 °C to 60 °C makes it browner. What does this show?',opts:['The forward reaction (2NO₂ → N₂O₄) is exothermic, so heating shifts the equilibrium to the left','The forward reaction is endothermic','The catalyst has been used up','Heating raises the pressure, which always favours NO₂'],ans:0}]}},
+ {b:'video',v:'carbon'},
+ {b:'q',q:{id:'d9',crit:'D',title:'Case study: Earth’s balancing act',stem:'Use the video and your own knowledge. At the ocean surface:<br><span class="eq">CO₂(g) ⇌ CO₂(aq)</span> and <span class="eq">CO₂(aq) + H₂O(l) ⇌ H⁺(aq) + HCO₃⁻(aq)</span>',parts:[
+  {id:'a',t:'drop',mk:2,q:'Atmospheric CO₂ keeps rising. Predict the effect on each quantity in sea water.',opts:['increases','decreases','stays the same'],rows:[{l:'[CO₂(aq)]',ans:0},{l:'[H⁺]',ans:0},{l:'pH',ans:1}],scale:[0,0,1,2]},
+  {id:'b',t:'multi',mk:2,q:'Which are ways science and technology are being applied to slow the rise in atmospheric CO₂? Select <b>all</b> that apply.',opts:['Carbon capture and storage at power stations','Replacing coal-fired electricity with solar and wind power','Large-scale reforestation','Burning forests to clear land for farming','Using more petrol-fuelled vehicles'],ans:[0,1,2]},
+  {id:'c',t:'drop',mk:2,q:'Classify each implication of ocean acidification.',opts:['economic','environmental','social','ethical'],rows:[{l:'Reef tourism income falls as coral reefs decline',ans:0},{l:'Shellfish struggle to build calcium carbonate shells',ans:1},{l:'Coastal communities lose a traditional food source and way of life',ans:2},{l:'Richer nations emitted most CO₂, but small island nations suffer most',ans:3}],scale:[0,0,1,1,2]},
+  {id:'d',t:'mcq',mk:1,q:'Which is the best evaluation of carbon capture and storage (CCS)?',opts:['CCS solves climate change on its own.','CCS can cut emissions from large sources, but it is expensive, uses extra energy and needs secure long-term storage, so it works best alongside renewables.','CCS is useless because CO₂ cannot be captured.','CCS removes the carbon already dissolved in the oceans.'],ans:1},
+  {id:'e',t:'mcq',mk:1,q:'Which is the best-justified concluding appraisal?',opts:['Ocean acidification is not a problem because sea water is still alkaline.','Because rising CO₂ shifts the ocean equilibria towards more H⁺, the most effective long-term response is to cut emissions, while also protecting marine ecosystems, even though the transition has economic costs.','Only scientists can solve the problem, so governments need not act.','The problem will fix itself, because equilibria always return to their original position.'],ans:1}]}}
+],
+3:[
+ {b:'sim',f:'mole',title:'Mole machine',p:'Choose a substance and an amount. The balance, particle counter and gas balloon link moles, mass, particles and gas volume at STP.'},
+ {b:'q',q:{id:'a10',crit:'A',title:'Moles, mass and particles',parts:[
+  {id:'a',t:'num',sci:1,mk:1,q:'Calculate the number of <b>atoms</b> in 0.500 mol of carbon dioxide, CO₂.',unit:'atoms',check:rng(8.97e23,9.09e23),ms:'0.500 × 3 × 6.02 × 10²³ = 9.03 × 10²³'},
+  {id:'b',t:'num',mk:1,q:'Calculate the relative formula mass of calcium hydroxide, Ca(OH)₂.',unit:'',check:rng(74.0,74.2),ms:'40.08 + 2(16.00 + 1.01) = 74.10'},
+  {id:'c',t:'num',mk:1,q:'Calculate the mass of 0.250 mol of calcium carbonate, CaCO₃.',unit:'g',check:rng(24.9,25.1),ms:'M = 100.09 g mol⁻¹; 0.250 × 100.09 = 25.0 g'}]}},
+ {b:'q',q:{id:'a11',crit:'A',title:'Formulae and limiting reagents',stem:'A compound contains 40.0 % carbon, 6.7 % hydrogen and 53.3 % oxygen by mass. Its relative molecular mass is 180.',parts:[
+  {id:'a',t:'drop',mk:1,q:'Select the empirical formula.',rows:[{l:'Empirical formula',opts:['CHO','CH₂O','C₂H₄O','CH₃O'],ans:1}],scale:[0,1],ms:'C 3.33 : H 6.63 : O 3.33 = 1 : 2 : 1'},
+  {id:'b',t:'drop',mk:1,q:'Select the molecular formula.',rows:[{l:'Molecular formula',opts:['CH₂O','C₃H₆O₃','C₆H₁₂O₆','C₁₂H₂₂O₁₁'],ans:2}],scale:[0,1],ms:'180 ÷ 30.03 = 6 → C₆H₁₂O₆'},
+  {id:'c',t:'mcq',mk:1,q:'In a reaction, the limiting reagent is the reactant that…',opts:['is present in the largest mass','is completely used up, so it determines the maximum amount of product','is left over at the end','speeds the reaction up without being used up'],ans:1}]}},
+ {b:'sim',f:'limit',title:'Limiting reagent mixer: 2H₂ + O₂ → 2H₂O',p:'Choose how many hydrogen and oxygen molecules to mix. See which reactant runs out and what is left over.'},
+ {b:'q',q:{id:'c12',crit:'C',title:'Limiting reagent and percentage yield',stem:'4.86 g of magnesium is heated with 4.00 g of oxygen. <span class="eq">2Mg(s) + O₂(g) → 2MgO(s)</span> The student obtains 7.25 g of magnesium oxide.',parts:[
+  {id:'a',t:'num',mk:1,q:'Calculate the amount of magnesium.',unit:'mol',check:rng(.198,.202),ms:'4.86 ÷ 24.31 = 0.200 mol'},
+  {id:'b',t:'num',mk:1,q:'Calculate the amount of oxygen, O₂.',unit:'mol',check:rng(.124,.126),ms:'4.00 ÷ 32.00 = 0.125 mol'},
+  {id:'c',t:'drop',mk:1,q:'Identify the limiting reagent.',rows:[{l:'Limiting reagent',opts:['magnesium','oxygen'],ans:0}],scale:[0,1],ms:'0.200 mol Mg needs only 0.100 mol O₂, so O₂ is in excess.'},
+  {id:'d',t:'num',mk:2,q:'Calculate the theoretical mass of magnesium oxide.',unit:'g',check:v=>v>=8.03&&v<=8.09?2:(v>=7.9&&v<=8.2?1:0),ms:'0.200 mol MgO × 40.31 = 8.06 g'},
+  {id:'e',t:'num',mk:1,q:'Calculate the percentage yield.',unit:'%',check:rng(89,90.8),ms:'7.25 ÷ 8.06 × 100 = 89.9 %'},
+  {id:'f',t:'mcq',mk:1,q:'Which is a likely reason the yield is below 100 %?',opts:['Some magnesium oxide smoke escaped when the lid was lifted','Oxygen was in excess','The balance was zeroed correctly','The magnesium oxide absorbed extra oxygen from the air'],ans:0}]}},
+ {b:'q',q:{id:'c13',crit:'C',title:'Water of crystallisation',stem:'To find x in CuSO₄·xH₂O, a student heated 2.50 g of blue crystals until the mass stayed constant at 1.60 g of white anhydrous CuSO₄ (M = 159.62 g mol⁻¹).',parts:[
+  {id:'a',t:'num',mk:1,q:'Calculate the amount of water lost.',unit:'mol',check:rng(.0495,.0505),ms:'0.90 ÷ 18.02 = 0.0499 mol'},
+  {id:'b',t:'num',mk:1,q:'Determine the value of x as a whole number.',unit:'',check:rng(4.99,5.01),ms:'n(CuSO₄) = 0.01002; 0.0499 ÷ 0.01002 = 4.98 → x = 5'},
+  {id:'c',t:'mcq',mk:1,q:'If heating had stopped before the mass was constant, the calculated value of x would be…',opts:['too high','too low','unchanged','impossible to calculate'],ans:1}]}},
+ {b:'q',q:{id:'b14',crit:'B',title:'Design: the empirical formula of magnesium oxide',stem:'Plan an experiment to find the empirical formula of magnesium oxide by heating magnesium ribbon in a crucible.',parts:[
+  {id:'a',t:'order',mk:2,q:'Put the method steps in a logical order.',items:['Weigh an empty crucible with its lid','Add a coil of cleaned magnesium ribbon and weigh again','Heat strongly, lifting the lid slightly from time to time','Allow to cool, then weigh the crucible, lid and contents','Repeat heating, cooling and weighing until the mass is constant'],init:[3,0,4,2,1]},
+  {id:'b',t:'mcq',mk:1,q:'Why is the lid lifted only slightly and occasionally?',opts:['To let oxygen in while stopping magnesium oxide smoke from escaping','To let the magnesium escape','To cool the crucible quickly','To let hydrogen out'],ans:0},
+  {id:'c',t:'mcq',mk:1,q:'Why is the ribbon cleaned with emery paper first?',opts:['To remove the oxide layer, so the starting mass is of magnesium only','To make it heavier','To make the reaction endothermic','To add a catalyst to its surface'],ans:0}]}}
+],
+4:[
+ {b:'q',q:{id:'a15',crit:'A',title:'Oxidation, reduction and electrolysis',parts:[
+  {id:'a',t:'mcq',mk:1,q:'In terms of electrons, oxidation is…',opts:['gain of electrons','loss of electrons','gain of protons','loss of oxygen'],ans:1},
+  {id:'b',t:'num',mk:1,q:'Determine the oxidation state of manganese in KMnO₄.',unit:'',check:rng(6.99,7.01),ms:'+1 + Mn + 4(−2) = 0 → Mn = +7'},
+  {id:'c',t:'mcq',mk:1,q:'During the electrolysis of molten lead(II) bromide, what forms at the negative electrode (cathode)?',opts:['bromine','lead','hydrogen','oxygen'],ans:1}]}},
+ {b:'sim',f:'disp',title:'Displacement lab: building a reactivity series',p:'Tap a cell to place a metal in a salt solution. A more reactive metal displaces a less reactive one from its compound.'},
+ {b:'q',q:{id:'a16',crit:'A',title:'Half-equations and agents',stem:'Copper wire is placed in silver nitrate solution: <span class="eq">Cu(s) + 2Ag⁺(aq) → Cu²⁺(aq) + 2Ag(s)</span>',parts:[
+  {id:'a',t:'drop',mk:2,q:'Complete the analysis.',rows:[{l:'Species oxidised',opts:['Cu','Ag⁺','Cu²⁺','Ag'],ans:0},{l:'Oxidising agent',opts:['Cu','Ag⁺','Cu²⁺','Ag'],ans:1},{l:'Reduction half-equation',opts:['Ag⁺ + e⁻ → Ag','Cu → Cu²⁺ + 2e⁻','Ag → Ag⁺ + e⁻','Cu²⁺ + 2e⁻ → Cu'],ans:0}],scale:[0,0,1,2]}]}},
+ {b:'sim',f:'cell',title:'Voltaic cell builder',p:'Choose a metal for each half-cell (each metal dips in a 1 mol dm⁻³ solution of its own ions, standard conditions). Read the voltmeter and watch the electrons.'},
+ {b:'q',q:{id:'b17',crit:'B',title:'Design: metals and cell voltage',stem:'A student will investigate how the metal paired with copper affects the voltage of a simple cell. Try the cell builder first.',parts:[
+  {id:'a',t:'mcq',mk:1,q:'Which is the best research question?',opts:['Which metal is the best?','How does the metal paired with a copper half-cell (Mg, Zn, Fe or Pb) affect the voltage of the cell?','Do batteries contain metals?','How does copper affect electricity?'],ans:1},
+  {id:'b',t:'mcq',mk:1,q:'Which hypothesis is supported by scientific reasoning?',opts:['The further apart the two metals are in the reactivity series, the higher the voltage, because the more reactive metal has a much greater tendency to lose electrons than copper.','The heavier metal will give the higher voltage because it has more electrons.','All metals give the same voltage because copper is always positive.','The voltage depends only on the size of the beaker.'],ans:0},
+  {id:'c',t:'drop',mk:2,q:'Classify each variable.',opts:IVDV,rows:[{l:'Metal used in the second half-cell',ans:0},{l:'Voltage reading',ans:1},{l:'Concentration of the metal-ion solutions',ans:2},{l:'Temperature of the solutions',ans:2}],scale:[0,0,1,1,2]},
+  {id:'d',t:'mcq',mk:1,q:'Which detail makes the method valid?',opts:['Clean each metal strip with emery paper and dip the same area into the solution each time','Use a different voltmeter for each metal','Change the copper sulfate concentration for each metal','Record each voltage once and estimate the rest'],ans:0},
+  {id:'e',t:'mcq',mk:1,q:'Which is a relevant safety precaution?',opts:['Copper(II) sulfate solution is harmful: wear eye protection and wash hands afterwards','None is needed because the voltage is low','Taste the solutions to identify them','Boil the solutions to get a larger voltage'],ans:0}]}},
+ {b:'q',q:{id:'c18',crit:'C',title:'Analysing cell data',stem:'Voltage of cells made by pairing each metal with copper (standard conditions):<div class="scroll"><table class="res" style="max-width:520px"><tr><th>Metal paired with Cu</th><th>Mg</th><th>Zn</th><th>Fe</th><th>Pb</th></tr><tr><td>Voltage / V</td><td>2.71</td><td>1.10</td><td>0.79</td><td>0.47</td></tr></table></div>',parts:[
+  {id:'a',t:'mcq',mk:1,q:'Which conclusion is supported by the data?',opts:['The more reactive the metal paired with copper, the larger the voltage','Voltage does not depend on the metal','Lead is the most reactive metal tested','Copper is more reactive than iron'],ans:0},
+  {id:'b',t:'num',mk:1,q:'Use the cell builder to find the voltage of a zinc–silver cell.',unit:'V',check:rng(1.55,1.57),ms:'0.80 − (−0.76) = 1.56 V'},
+  {id:'c',t:'mcq',mk:1,q:'In a zinc–copper cell, electrons flow through the external wire…',opts:['from zinc to copper','from copper to zinc','through the salt bridge only','in both directions equally'],ans:0}]}},
+ {b:'video',v:'metals'},
+ {b:'q',q:{id:'d19',crit:'D',title:'Case study: mine, rust, recycle',stem:'Use the video and your own knowledge.',parts:[
+  {id:'a',t:'drop',mk:2,q:'Match each method to the science that protects the iron or steel.',opts:['barrier: keeps out water and oxygen','sacrificial protection: a more reactive metal corrodes instead','alloying: changes the metal so it resists corrosion'],rows:[{l:'Painting a steel bridge',ans:0},{l:'Galvanising an iron bucket with zinc',ans:1},{l:'Bolting magnesium blocks to a ship’s steel hull',ans:1},{l:'Using stainless steel for cutlery',ans:2}],scale:[0,0,1,1,2]},
+  {id:'b',t:'mcq',mk:1,q:'Which half-equation shows iron being oxidised as it rusts?',opts:['Fe → Fe²⁺ + 2e⁻','Fe²⁺ + 2e⁻ → Fe','O₂ + 4e⁻ → 2O²⁻','Fe + 2e⁻ → Fe²⁺'],ans:0},
+  {id:'c',t:'num',mk:1,q:'Recycling aluminium needs about 5 % of the energy needed to extract it from ore. If extracting 1 tonne from ore needs 15 000 kWh, how much energy is saved by recycling 1 tonne instead?',unit:'kWh',check:rng(14200,14300),ms:'15 000 × 0.95 = 14 250 kWh'},
+  {id:'d',t:'multi',mk:2,q:'Select <b>all</b> the benefits of recycling metals.',opts:['It conserves finite metal ores','It uses less energy than extracting metal from ore','It reduces mining waste and landfill','It makes the metal more reactive','Collecting scrap is always cheaper than mining, everywhere'],ans:[0,1,2]},
+  {id:'e',t:'mcq',mk:1,q:'Which is the most balanced evaluation of informal e-waste recycling?',opts:['It recovers valuable metals and provides income, but burning cables and acid baths release toxic fumes and pollute water, so regulated recycling is safer for people and the environment.','It has no disadvantages.','All e-waste should go to landfill because recycling is dangerous.','E-waste contains no valuable metals.'],ans:0},
+  {id:'f',t:'mcq',mk:1,q:'Which is the best-justified concluding appraisal?',opts:['Mining should stop everywhere immediately.','Because ores are finite and extraction uses a lot of energy, expanding safe recycling and corrosion protection is the most sustainable approach, although collection systems need investment.','Corrosion is harmless, so no action is needed.','Recycling is only worthwhile for gold.'],ans:1}]}}
+],
+5:[
+ {b:'sim',f:'frac',title:'Fractional distillation of crude oil',p:'Crude oil vapour rises up a column that is hottest at the bottom. Tap a fraction to see its chain length, boiling range and uses.'},
+ {b:'sim',f:'homo',title:'Homologous series explorer',p:'Choose a series and the number of carbon atoms to see the displayed formula, name, formulae and boiling point.'},
+ {b:'q',q:{id:'a20',crit:'A',title:'Functional groups, names and reactions',parts:[
+  {id:'a',t:'drop',mk:2,q:'Identify the functional group in each compound.',opts:['hydroxyl (alcohol)','carboxyl (carboxylic acid)','ester','carbon–carbon double bond (alkene)'],rows:[{l:'CH₃CH₂OH',ans:0},{l:'CH₃COOH',ans:1},{l:'CH₃COOCH₂CH₃',ans:2},{l:'CH₂=CHCH₃',ans:3}],scale:[0,0,1,1,2]},
+  {id:'b',t:'mcq',mk:1,q:'What is the IUPAC name of CH₃CH(CH₃)CH₃?',opts:['butane','2-methylpropane','1-methylpropane','methylpropene'],ans:1},
+  {id:'c',t:'mcq',mk:1,q:'Ethanol reacts with propanoic acid (concentrated sulfuric acid catalyst). The ester formed is…',opts:['propyl ethanoate','ethyl propanoate','ethyl ethanoate','propyl propanoate'],ans:1},
+  {id:'d',t:'mcq',mk:1,q:'Bromine water is shaken with an alkene. The colour change is…',opts:['colourless to orange','orange to colourless','orange to green','no change'],ans:1},
+  {id:'e',t:'mcq',mk:1,q:'Poly(ethene) is made from…',opts:['ethane, by condensation polymerisation','ethene, by addition polymerisation','ethanol, by fractional distillation','ethanoic acid, by esterification'],ans:1}]}},
+ {b:'q',q:{id:'c21',crit:'C',title:'Trends in a homologous series',stem:'Use the boiling points of the first six straight-chain alkanes in the explorer.',parts:[
+  {id:'a',t:'num',mk:1,q:'Predict the boiling point of heptane, C₇H₁₆.',unit:'°C',check:rng(88,108),ms:'Trend of about +30 °C per CH₂ → ≈ 98 °C (accept 88–108)'},
+  {id:'b',t:'mcq',mk:1,q:'Which explains the trend?',opts:['As chains get longer, London (dispersion) forces between molecules get stronger, so more energy is needed to separate them','Longer molecules have stronger covalent bonds inside them that must be broken','Longer molecules are more polar','Longer molecules form hydrogen bonds'],ans:0},
+  {id:'c',t:'mcq',mk:1,q:'Which of the first six alkanes are gases at 25 °C?',opts:['methane only','methane to butane','methane to pentane','all six'],ans:1}]}},
+ {b:'video',v:'plastic'},
+ {b:'q',q:{id:'d22',crit:'D',title:'Case study: a lasting legacy',stem:'Use the video and your own knowledge.',parts:[
+  {id:'a',t:'mcq',mk:1,q:'Why do addition polymers such as poly(ethene) persist in the environment for so long?',opts:['Their chains contain strong, unreactive C–C and C–H bonds that microorganisms cannot easily break','They are ionic compounds','They dissolve slowly in sea water','They react quickly with oxygen'],ans:0},
+  {id:'b',t:'drop',mk:2,q:'Classify each implication of plastic waste.',opts:['economic','environmental','social','ethical'],rows:[{l:'Recycling plants create jobs and sell recovered PET',ans:0},{l:'Sea turtles swallow plastic bags',ans:1},{l:'Waste pickers face health risks sorting mixed waste',ans:2},{l:'Wealthy countries export plastic waste to poorer countries',ans:3}],scale:[0,0,1,1,2]},
+  {id:'c',t:'multi',mk:2,q:'Select <b>all</b> the ways science is being applied to reduce plastic pollution.',opts:['Mechanical recycling of PET bottles into fibres','Biodegradable polymers such as PLA made from plant sugars','Chemical recycling that breaks plastics back into small molecules','Burying plastic so that it biodegrades within a year','Open burning of plastic waste'],ans:[0,1,2]},
+  {id:'d',t:'num',mk:1,q:'A school canteen uses 1 200 single-use PET bottles a week; each has a mass of 25 g. Calculate the mass of PET used in a 40-week school year.',unit:'kg',check:rng(1199,1201),ms:'1 200 × 25 g × 40 = 1 200 000 g = 1 200 kg'},
+  {id:'e',t:'mcq',mk:1,q:'Which equation shows the complete combustion of ethene?',opts:['C₂H₄ + 3O₂ → 2CO₂ + 2H₂O','C₂H₄ + O₂ → 2CO + 2H₂','C₂H₄ + 2O₂ → 2CO₂ + H₂','2C₂H₄ + O₂ → 4C + 4H₂O'],ans:0},
+  {id:'f',t:'mcq',mk:1,q:'Which is the most balanced evaluation of India’s 2022 ban on identified single-use plastic items?',opts:['It reduced some litter and encouraged alternatives, but its effect depends on enforcement and on affordable substitutes for small vendors.','It completely solved plastic pollution in India.','It had no effect whatsoever.','It banned all plastics of every kind.'],ans:0},
+  {id:'g',t:'mcq',mk:1,q:'Which is the best-justified concluding appraisal?',opts:['Plastics should be banned entirely, whatever the cost.','Plastics have no benefits.','Cutting single-use items, designing for recycling and expanding collection is the most effective approach, because plastics are useful but persist for centuries when discarded.','Nothing can be done about plastic waste.'],ans:2}]}}
+]};
+const QS=[];Object.entries(SECS).forEach(([s,a])=>a.forEach(b=>{if(b.b==='q'){b.q.sec=s;QS.push(b.q)}}));
+QS.forEach((q,i)=>{q.n=String(i+1);q.parts.forEach(p=>{p.k=q.id+p.id;p.c=p.crit||q.crit;p.q0=q})});
+const PARTS=QS.flatMap(q=>q.parts);
+const MAX={A:0,B:0,C:0,D:0};PARTS.forEach(p=>MAX[p.c]+=p.mk);
+const SECMAX={};Object.keys(SECS).forEach(s=>SECMAX[s]=PARTS.filter(p=>p.q0.sec===s).reduce((t,p)=>t+p.mk,0));
+const TN={1:'pHun at the endpoint',2:'How far?',3:'Let’s Count',4:'Redox',5:'Organic'};
+
+/* ================= scoring ================= */
+function score(p){const k=p.k,a=S.ans[k];
+ switch(p.t){
+  case 'mcq':return a===p.ans?p.mk:0;
+  case 'drop':{let c=0;p.rows.forEach((r,i)=>{if(S.ans[k+'_'+i]===r.ans)c++});return p.scale[c]}
+  case 'num':{const v=parseNum(a);return isNaN(v)?0:p.check(v)}
+  case 'order':{const o=S.ans[k]||p.init;const c=o.filter((x,i)=>x===i).length;return c===o.length?p.mk:(c>=Math.ceil(o.length/2)?Math.floor(p.mk/2):0)}
+  case 'multi':{const sel=a||[];const tp=sel.filter(x=>p.ans.includes(x)).length,fp=sel.length-tp;return clamp(Math.floor(Math.max(0,tp-fp)*p.mk/p.ans.length),0,p.mk)}
+  case 'titr':return titrConcordant()?1:0}return 0}
+function answered(p){const k=p.k;switch(p.t){
+  case 'drop':return p.rows.every((r,i)=>S.ans[k+'_'+i]!=null);
+  case 'order':return !!S.ans[k];
+  case 'multi':return (S.ans[k]||[]).length>0;
+  case 'titr':return (S.ans.titr||[]).length>=3;
+  case 'mcq':return S.ans[k]!=null;
+  default:return String(S.ans[k]||'').trim()!==''}}
+const L='ABCDE';
+function key(p){const x=p.ms?`<div>${p.ms}</div>`:'';switch(p.t){
+  case 'mcq':return `<b>Answer: ${L[p.ans]}</b> — ${p.opts[p.ans]}${x}`;
+  case 'drop':return `<ul>${p.rows.map(r=>`<li>${r.l}: <b>${(r.opts||p.opts)[r.ans]}</b></li>`).join('')}</ul>Marks: ${p.scale.map((m,i)=>i+' correct → '+m).join(', ')}${x}`;
+  case 'multi':return `<b>Correct: ${p.ans.map(i=>L[i]).join(', ')}</b> (each wrong selection cancels a correct one)${x}`;
+  case 'order':return `<ol>${p.items.map(t=>`<li>${t}</li>`).join('')}</ol>All in place = ${p.mk}; at least half in place = ${Math.floor(p.mk/2)}${x}`;
+  default:return x}}
+function grade(sum){return sum<=5?1:sum<=9?2:sum<=14?3:sum<=18?4:sum<=23?5:sum<=27?6:7}
+function results(){const cr={};let tot=0,lv=0;Object.keys(MAX).forEach(c=>{const s=PARTS.filter(p=>p.c===c).reduce((t,p)=>t+score(p),0);const l=Math.round(s/MAX[c]*8);cr[c]={s,l};tot+=s;lv+=l});const sec={};Object.keys(SECS).forEach(s=>sec[s]=PARTS.filter(p=>p.q0.sec===s).reduce((t,p)=>t+score(p),0));return{cr,tot,lv,g:grade(lv),sec}}
+
+/* ================= rendering ================= */
+function renderPart(p,multi){const k=p.k;let body='';
+ switch(p.t){
+  case 'mcq':body=`<div class="opts" role="radiogroup">${p.opts.map((o,j)=>`<label><input type="radio" name="${k}" value="${j}" data-k="${k}"><span class="ol">${L[j]}</span><span>${o}</span></label>`).join('')}</div>`;break;
+  case 'multi':body=`<div class="multi">${p.opts.map((o,j)=>`<label><input type="checkbox" value="${j}" data-mk="${k}"><span class="ol">${L[j]}</span><span>${o}</span></label>`).join('')}</div>`;break;
+  case 'drop':body=`<div class="drops">${p.rows.map((r,j)=>`<label class="dr"><span>${r.l}</span><select data-k="${k}_${j}"><option value="">Select…</option>${(r.opts||p.opts).map((o,m)=>`<option value="${m}">${o}</option>`).join('')}</select></label>`).join('')}</div>`;break;
+  case 'num':body=`<div class="num"><input type="text" inputmode="${p.sci?'text':'decimal'}" data-k="${k}" placeholder="${p.sci?'e.g. 2.0e-3 or 2.0×10^-3':'Number only'}" autocomplete="off" aria-label="Answer"><span class="u">${p.unit||''}</span></div>`;break;
+  case 'order':body=`<ol class="ord" data-ordk="${k}"></ol>`;break;
+  case 'titr':body=`<div class="case" data-titrbox style="margin:8px 0 0"></div>`;break}
+ return `<div class="part" data-part="${k}"><div class="pq">${multi?`<b class="pl">(${p.id})</b>`:''}<div>${p.q||''}</div><span class="pm" data-pm="${k}">[${p.mk}]</span></div>${body}<div class="ms"><div class="msh"><b>Answer key</b>${p.c!==p.q0.crit?`<span class="cr c${p.c}">Crit ${p.c}</span>`:''}<span class="auto" data-auto="${k}"></span></div>${key(p)}</div></div>`}
+function renderQ(q){const mk=q.parts.reduce((s,p)=>s+p.mk,0);const cr=[...new Set(q.parts.map(p=>p.c))];
+ return `<article class="q" id="${q.id}"><header class="qh"><span class="qn">Q${q.n}</span><h3>${q.title}</h3>${cr.map(c=>`<span class="cr c${c}">Criterion ${c}</span>`).join('')}<span class="mk" data-qm="${q.id}">${mk} mark${mk>1?'s':''}</span></header>${q.stem?`<div class="stem">${q.stem}</div>`:''}${q.parts.map(p=>renderPart(p,q.parts.length>1)).join('')}</article>`}
+function renderBlock(b){
+ if(b.b==='q')return renderQ(b.q);
+ if(b.b==='sim')return `<section class="sim" data-sim="${b.f}"><div class="simh"><span class="tag">Simulation</span><h3>${b.title}</h3><p>${b.p}</p></div><div class="sb"></div></section>`;
+ if(b.b==='video')return `<section class="vid" data-vid="${b.v}"></section>`;return ''}
+$$('[data-sec]').forEach(el=>{el.innerHTML=SECS[el.dataset.sec].map(renderBlock).join('')});
+const CC={A:'var(--A)',B:'var(--B)',C:'var(--C)',D:'var(--D)'},CN={A:'A Knowing',B:'B Inquiring',C:'C Processing',D:'D Reflecting'};
+$('#distC').innerHTML=Object.keys(MAX).map(c=>`<div class="row"><span>${CN[c]}</span><div class="bar"><span style="width:${MAX[c]/35*100}%;background:${CC[c]}"></span></div><b class="sora">${MAX[c]}</b></div>`).join('');
+$('#distT').innerHTML=Object.keys(SECMAX).map(s=>`<div class="row"><span>${TN[s]}</span><div class="bar"><span style="width:${SECMAX[s]/30*100}%;background:var(--deep)"></span></div><b class="sora">${SECMAX[s]}</b></div>`).join('');
+
+function drawOrder(ol){const k=ol.dataset.ordk,p=PARTS.find(x=>x.k===k),o=S.ans[k]||p.init;const lock=S.locked&&!teacher;
+ ol.innerHTML=o.map((ix,i)=>`<li><b>${i+1}</b><span>${p.items[ix]}</span><button data-ord="${k}" data-i="${i}" data-d="-1" aria-label="Move up" ${i===0||lock?'disabled':''}>↑</button><button data-ord="${k}" data-i="${i}" data-d="1" aria-label="Move down" ${i===o.length-1||lock?'disabled':''}>↓</button></li>`).join('')}
+function restore(){
+ $$('[data-k]').forEach(el=>{const v=S.ans[el.dataset.k];if(el.type==='radio')el.checked=(v===+el.value);else if(el.tagName==='SELECT')el.value=v==null?'':String(v);else el.value=v??''});
+ $$('[data-mk]').forEach(el=>{el.checked=(S.ans[el.dataset.mk]||[]).includes(+el.value)});
+ $('#sName').value=S.info.name||'';$('#sClass').value=S.info.cls||'';applyLock();refresh()}
+function applyLock(){const l=S.locked&&!teacher;$$('[data-k],[data-mk]').forEach(el=>el.disabled=l);$$('[data-ordk]').forEach(drawOrder);$('#sName').disabled=$('#sClass').disabled=S.locked}
+function onField(e){const el=e.target;if(S.locked&&!teacher)return;
+ if(el.dataset.k!==undefined){const k=el.dataset.k;if(el.type==='radio'){if(el.checked)S.ans[k]=+el.value}else if(el.tagName==='SELECT')S.ans[k]=el.value===''?null:+el.value;else S.ans[k]=el.value;save()}
+ if(el.dataset.mk!==undefined){const k=el.dataset.mk;S.ans[k]=$$(`[data-mk="${k}"]`).filter(c=>c.checked).map(c=>+c.value);save()}
+ if(el.id==='sName'||el.id==='sClass'){S.info.name=$('#sName').value;S.info.cls=$('#sClass').value;save()}}
+document.addEventListener('input',onField);document.addEventListener('change',onField);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ord]');if(!b||(S.locked&&!teacher))return;const k=b.dataset.ord,p=PARTS.find(x=>x.k===k);const o=(S.ans[k]||p.init).slice();const i=+b.dataset.i,j=i+ +b.dataset.d;if(j<0||j>=o.length)return;[o[i],o[j]]=[o[j],o[i]];S.ans[k]=o;save();drawOrder($(`[data-ordk="${k}"]`))});
+
+function refresh(){
+ const showScore=S.locked||teacher;
+ PARTS.forEach(p=>{const sc=score(p);const a=$(`[data-auto="${p.k}"]`);if(a){a.textContent=`Scored: ${sc}/${p.mk}`;a.className='auto '+(sc===p.mk?'ok':'no')}
+  const pm=$(`[data-pm="${p.k}"]`);if(pm)pm.innerHTML=showScore?`<span class="score ${sc===p.mk?'full':sc===0?'zero':''}">${sc}/${p.mk}</span>`:`[${p.mk}]`});
+ QS.forEach(q=>{const el=$(`[data-qm="${q.id}"]`);const mk=q.parts.reduce((s,p)=>s+p.mk,0);if(!el)return;if(showScore){const s=q.parts.reduce((t,p)=>t+score(p),0);el.innerHTML=`<span class="score ${s===mk?'full':s===0?'zero':''}">${s} / ${mk}</span>`}else el.textContent=`${mk} mark${mk>1?'s':''}`});
+ $$('[data-titrbox]').forEach(el=>{const r=(S.ans.titr||[]);const t=r.slice(1).map(x=>(x.f-x.i).toFixed(2));el.innerHTML=r.length?`Accurate titres recorded: <b>${t.join(' cm³, ')||'none yet'}${t.length?' cm³':''}</b> — ${titrConcordant()?'concordant pair found':'no concordant pair yet'}`:'No titrations recorded yet. Use the virtual titration above.'});
+ $('#prog').innerHTML=Object.keys(SECS).map(s=>{const ps=PARTS.filter(p=>p.q0.sec===s);const d=ps.filter(answered).length;return `<div class="row"><span>${TN[s]}</span><div class="bar"><span style="width:${d/ps.length*100}%"></span></div><b class="sora">${d}/${ps.length}</b></div>`}).join('');
+ $('#pre').hidden=S.locked;$('#post').hidden=!S.locked;$('#sumH').textContent=S.locked?'Your result':'Submit your paper';
+ if(S.locked){const R=results();$('#gBig').textContent=R.g;$('#gTot').textContent=`${R.tot} / 100 marks · ${R.lv} / 32 level points`;
+  $('#crit').innerHTML=`<tr><th>Criterion</th><th style="text-align:right">Marks</th><th>Level / 8</th></tr>${Object.keys(MAX).map(c=>`<tr><td><span class="cr c${c}">${c}</span> ${CN[c].slice(2)}</td><td class="n">${R.cr[c].s} / ${MAX[c]}</td><td><span class="lvl">${R.cr[c].l}</span></td></tr>`).join('')}<tr><td><b>Total</b></td><td class="n">${R.tot} / 100</td><td><b>${R.lv} / 32</b></td></tr>`;
+  $('#tprog').innerHTML=Object.keys(SECS).map(s=>`<div class="row"><span>${TN[s]}</span><div class="bar"><span style="width:${R.sec[s]/SECMAX[s]*100}%"></span></div><b class="sora">${R.sec[s]}/${SECMAX[s]}</b></div>`).join('')}}
+
+/* timer */
+function tickTimer(){const el=$('#timer');if(S.locked&&S.sub){el.textContent='Submitted';return}if(!S.start){el.textContent='Not started';return}const left=120*60-(Date.now()-S.start)/1000;if(left<=0){el.textContent='Time is up';el.style.color='var(--bad)';return}const m=Math.floor(left/60),s=Math.floor(left%60);el.textContent=`${m}:${String(s).padStart(2,'0')} left`}
+setInterval(tickTimer,1000);tickTimer();
+$('#begin').addEventListener('click',()=>{if(!$('#sName').value.trim()){toast('Please type your name first');$('#sName').focus();return}if(!S.start){S.start=Date.now();save()}tickTimer();document.getElementById('t1').scrollIntoView({behavior:'smooth'})});
+
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',2600)}
+function modal(title,html,yes,yesLbl='OK'){$('#mT').textContent=title;$('#mB').innerHTML=html;$('#mYes').textContent=yesLbl;$('#modal').classList.add('on');const inp=$('#mB input');if(inp)setTimeout(()=>inp.focus(),30);
+ $('#mYes').onclick=()=>{if(yes()!==false)$('#modal').classList.remove('on')};$('#mNo').onclick=()=>$('#modal').classList.remove('on')}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#modal').classList.remove('on')});
+$('#mB').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT')$('#mYes').click()});
+
+$('#tBtn').addEventListener('click',()=>{if(teacher){teacher=false;document.body.classList.remove('teacher');$('#tBtn').textContent='Teacher';applyLock();refresh();return}
+ modal('Teacher view','<p>Enter the teacher passcode to show the answer key.</p><input id="pw" type="password" autocomplete="off" aria-label="Passcode">',()=>{if($('#pw').value.trim()!==PASS){toast('Incorrect passcode');return false}teacher=true;document.body.classList.add('teacher');$('#tBtn').textContent='Exit teacher';applyLock();refresh()},'Unlock')});
+$('#submit').addEventListener('click',()=>{if(!(S.info.name||'').trim()){toast('Type your name at the top first');$('#sName').scrollIntoView({behavior:'smooth'});return}const left=PARTS.filter(p=>!answered(p)).length;
+ modal('Submit your paper?',`<p>${left?`<b>${left}</b> part${left>1?'s are':' is'} still unanswered and will score zero. `:'All parts are answered. '}After submitting you cannot change your answers.</p>`,()=>{S.locked=true;S.sub=Date.now();save();applyLock();tickTimer();setTimeout(()=>$('#summary').scrollIntoView({behavior:'smooth'}),60)},'Submit')});
+$('#resetBtn').addEventListener('click',()=>modal('Clear this paper?','<p>All answers on this device will be removed so a new student can start.</p>',()=>{Object.keys(S).forEach(k=>delete S[k]);Object.assign(S,{info:{},ans:{},locked:false,start:null,sub:null});save();restore();window.dispatchEvent(new Event('paper-reset'))},'Clear'));
+
+/* ================= PDF report ================= */
+let DL=null;(async()=>{try{if(window.claude&&window.claude.use)DL=await window.claude.use('downloads')}catch(e){DL=null}})();
+const PDFMAP={'₀':'0','₁':'1','₂':'2','₃':'3','₄':'4','₅':'5','₆':'6','₇':'7','₈':'8','₉':'9','⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁺':'+','⁻':'-','→':'->','⇌':'<=>','≈':'~','≡':'=','Δ':'delta ','≥':'>=','≤':'<=','−':'-','–':'-','—':'-','’':"'",'‘':"'",'“':'"','”':'"','…':'...','ᵣ':'r','×':'x','µ':'u'};
+const ptxt=s=>String(s).replace(/./gu,c=>PDFMAP[c]??(c.charCodeAt(0)<256?c:''));
+const strip=h=>{const d=document.createElement('div');d.innerHTML=h;d.querySelectorAll('sup').forEach(x=>x.textContent='^'+x.textContent);return d.textContent.replace(/\s+/g,' ').trim()};
+function ansText(p){const k=p.k,a=S.ans[k];switch(p.t){
+ case 'mcq':return a==null?'(no answer)':`${L[a]}. ${strip(p.opts[a])}`;
+ case 'multi':return (a&&a.length)?a.map(i=>`${L[i]}. ${strip(p.opts[i])}`).join('; '):'(no answer)';
+ case 'drop':return p.rows.map((r,i)=>{const v=S.ans[k+'_'+i];return `${strip(r.l)}: ${v==null?'-':strip((r.opts||p.opts)[v])}`}).join('; ');
+ case 'order':return (a||p.init).map((ix,i)=>`${i+1}) ${p.items[ix]}`).join('  ');
+ case 'titr':{const r=S.ans.titr||[];return r.length?'Titres: '+r.map((x,i)=>`${i?'T'+i:'rough'} ${(x.f-x.i).toFixed(2)}`).join(', '):'(no titrations)'}
+ default:return String(a||'').trim()?`${a} ${p.unit||''}`:'(no answer)'}}
+function buildPDF(){const {jsPDF}=window.jspdf;const doc=new jsPDF({unit:'mm',format:'a4'});const R=results();const W=210,M=15;let y=0;
+ const nl=h=>{if(y+h>282){doc.addPage();y=18}};
+ const line=(t,sz=10,st='normal',col=[21,26,48],ind=0,gap=1.6)=>{doc.setFont('helvetica',st);doc.setFontSize(sz);doc.setTextColor(...col);const ls=doc.splitTextToSize(ptxt(t),W-2*M-ind);ls.forEach(l=>{nl(sz*.42+gap);doc.text(l,M+ind,y);y+=sz*.42+gap})};
+ doc.setFillColor(20,26,60);doc.rect(0,0,W,40,'F');doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(16);doc.text('Grade 10 Chemistry',M,14);doc.setFontSize(11);doc.text('End-of-year e-assessment (MYP 5)',M,20);
+ doc.setFont('helvetica','normal');doc.setFontSize(11);doc.text(ptxt(`Student: ${S.info.name||'-'}    Class: ${S.info.cls||'-'}`),M,28);
+ const fmt=t=>t?new Date(t).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'}):'-';const mins=S.start&&S.sub?Math.round((S.sub-S.start)/60000)+' min':'-';
+ doc.text(ptxt(`Submitted: ${fmt(S.sub)}    Time taken: ${mins}`),M,34);
+ doc.setFillColor(255,90,54);doc.roundedRect(W-M-38,8,38,26,3,3,'F');doc.setFontSize(9);doc.text('MYP GRADE',W-M-19,14,{align:'center'});doc.setFont('helvetica','bold');doc.setFontSize(22);doc.text(String(R.g),W-M-19,28,{align:'center'});
+ y=52;line(`Total: ${R.tot} / 100 marks    Level points: ${R.lv} / 32`,13,'bold');y+=2;
+ const cols=[[47,111,219],[139,79,214],[14,148,136],[224,122,16]];
+ Object.keys(MAX).forEach((c,i)=>{nl(9);doc.setFont('helvetica','bold');doc.setFontSize(10.5);doc.setTextColor(21,26,48);doc.text(ptxt(`Criterion ${c}: ${CN[c].slice(2)}`),M,y);doc.setFillColor(230,233,242);doc.rect(M+62,y-3.5,80,4.5,'F');doc.setFillColor(...cols[i]);doc.rect(M+62,y-3.5,80*R.cr[c].s/MAX[c],4.5,'F');doc.setFont('helvetica','normal');doc.text(`${R.cr[c].s}/${MAX[c]}   level ${R.cr[c].l}/8`,M+146,y);y+=8});
+ y+=2;line('Marks by unit',11,'bold');Object.keys(SECS).forEach(s=>line(`Unit ${s} - ${TN[s]}: ${R.sec[s]} / ${SECMAX[s]}`,10,'normal',[21,26,48],4,1.2));
+ line('Grade boundaries (sum of criterion levels): 1: 0-5, 2: 6-9, 3: 10-14, 4: 15-18, 5: 19-23, 6: 24-27, 7: 28-32. Levels and grade are indicative.',8.5,'italic',[90,96,121]);
+ Object.keys(SECS).forEach(s=>{y+=4;nl(14);doc.setFillColor(238,241,248);doc.rect(M,y-5,W-2*M,8,'F');line(`Unit ${s}: ${TN[s]}  (${R.sec[s]}/${SECMAX[s]})`,11.5,'bold',[20,26,60],2,2.4);
+  QS.filter(q=>q.sec===s).forEach(q=>{y+=1;const qs=q.parts.reduce((t,p)=>t+score(p),0),qm=q.parts.reduce((t,p)=>t+p.mk,0);line(`Q${q.n}  ${q.title}  [Criterion ${[...new Set(q.parts.map(p=>p.c))].join('/')}]   ${qs}/${qm}`,10.5,'bold');
+   q.parts.forEach(p=>{const sc=score(p);line(`${q.parts.length>1?'('+p.id+') ':''}${strip(p.q||'')}`,9,'normal',[60,66,90],4,1.1);line(`Your answer: ${ansText(p)}`,9,'normal',[21,26,48],8,1.1);line(`Marks: ${sc}/${p.mk}${sc===p.mk?'  - correct':sc===0?'  - incorrect':'  - partly correct'}`,9,'bold',sc===p.mk?[31,157,85]:sc===0?[214,69,69]:[224,122,16],8,2.2)})})});
+ const n=doc.getNumberOfPages();for(let i=1;i<=n;i++){doc.setPage(i);doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(120,126,150);doc.text(ptxt(`${S.info.name||''} · Grade 10 Chemistry e-assessment · page ${i} of ${n}`),W/2,292,{align:'center'})}
+ return doc}
+$('#pdfBtn').addEventListener('click',async()=>{const msg=$('#pdfMsg');if(!window.jspdf){msg.textContent='The PDF tool has not loaded yet. Check the internet connection and try again.';return}
+ let doc;try{doc=buildPDF()}catch(e){msg.textContent='Could not build the PDF: '+e.message;return}
+ const name=`${(S.info.name||'Student').replace(/[^\p{L}\p{N} _-]/gu,'').trim()||'Student'} - Chemistry e-assessment.pdf`;const blob=doc.output('blob');
+ if(DL){try{await DL.save({filename:name,data:blob});msg.textContent='PDF saved.'}catch(e){msg.textContent=e&&e.code==='declined'?'Download cancelled.':'This view could not save the file ('+(e&&e.code||'error')+').'}return}
+ try{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();msg.textContent='If no download appeared, this page is being viewed somewhere that blocks downloads; ask your teacher for the downloadable copy of the paper.'}catch(e){msg.textContent='Downloads are blocked here.'}});
+
+window.PAPER={S,save,refresh,P,dark,seeded,clamp,lerp,ease,sciT,sciH,$,$$,restoreHook:restore,_parts:PARTS};
+}
+</script>
+<script>
+{
+const {S,save,P,seeded,clamp,lerp,ease,sciT,sciH,$,$$}=window.PAPER;
+/* ---------- canvas + animation infrastructure ---------- */
+const ANIM=[];const DRAWS=[];
+function mkCanvas(host,vw,vh,draw){const c=document.createElement('canvas');c.className='cv';host.appendChild(c);const ctx=c.getContext('2d');const o={c,ctx,vw,vh,k:1,w:0,draw};
+ const fit=()=>{const w=c.clientWidth;if(!w||w===o.w)return;o.w=w;const h=w*vh/vw,d=Math.min(2,window.devicePixelRatio||1);c.width=Math.round(w*d);c.height=Math.round(h*d);c.style.height=h+'px';o.k=w/vw*d;queueMicrotask(()=>draw&&draw())};
+ o.ro=new ResizeObserver(fit);o.ro.observe(c);fit();
+ o.begin=()=>{ctx.setTransform(o.k,0,0,o.k,0,0);ctx.clearRect(0,0,vw,vh)};DRAWS.push(()=>draw&&draw());return o}
+const io=new IntersectionObserver(es=>es.forEach(e=>{const a=ANIM.find(x=>x.el===e.target);if(a)a.vis=e.isIntersecting}),{rootMargin:'100px'});
+function animate(el,tick){const a={el,tick,vis:false};ANIM.push(a);io.observe(el);return a}
+let last=0;function loop(ts){const dt=Math.min(.05,(ts-(last||ts))/1000);last=ts;ANIM.forEach(a=>{if(a.vis)a.tick(dt)});requestAnimationFrame(loop)}requestAnimationFrame(loop);
+const redrawAll=()=>DRAWS.forEach(f=>f());
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',redrawAll);
+new MutationObserver(redrawAll).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function rr(x,X,y,w,h,r){x.beginPath();if(x.roundRect)x.roundRect(X,y,w,h,r);else x.rect(X,y,w,h)}
+function txt(x,s,X,Y,sz,col,al='left',wt=600,f='Source Sans 3'){x.font=`${wt} ${sz}px "${f}", system-ui, sans-serif`;x.fillStyle=col;x.textAlign=al;x.textBaseline='middle';x.fillText(s,X,Y)}
+function seg(el,g,cb){el.querySelectorAll(`[data-g="${g}"] button`).forEach(b=>b.addEventListener('click',()=>{el.querySelectorAll(`[data-g="${g}"] button`).forEach(x=>x.classList.toggle('on',x===b));cb(b.dataset.v)}))}
+const UI=[[0,[215,25,28]],[2,[240,80,42]],[3,[248,141,43]],[4,[253,174,58]],[5,[254,224,80]],[6,[217,239,90]],[7,[92,192,90]],[8,[44,165,141]],[9,[43,131,186]],[10,[58,95,205]],[11,[75,63,176]],[12,[94,42,150]],[14,[74,22,112]]];
+function uiCol(pH,a=1){pH=clamp(pH,0,14);for(let i=1;i<UI.length;i++){if(pH<=UI[i][0]){const[p0,c0]=UI[i-1],[p1,c1]=UI[i],t=(pH-p0)/(p1-p0);return `rgba(${c0.map((v,j)=>Math.round(lerp(v,c1[j],t))).join(',')},${a})`}}return `rgba(74,22,112,${a})`}
+function ball(x,X,Y,r,col,lab,lc='#fff'){const g=x.createRadialGradient(X-r*.35,Y-r*.35,r*.1,X,Y,r);g.addColorStop(0,'rgba(255,255,255,.85)');g.addColorStop(.25,col);g.addColorStop(1,col);x.fillStyle=g;x.beginPath();x.arc(X,Y,r,0,7);x.fill();if(lab)txt(x,lab,X,Y+.5,Math.max(9,r*.85),lc,'center',700,'Source Sans 3')}
+const SIMS={};
+
+/* ===== 1. strong vs weak acid ===== */
+SIMS.acid=el=>{let acid='HCl',ci=2;const CS=[.001,.01,.1,1];
+ el.innerHTML=`<div class="ctl"><div class="seg" data-g="a"><button data-v="HCl" class="on">HCl · strong</button><button data-v="CH3COOH">CH₃COOH · weak</button></div><div class="seg" data-g="c">${CS.map((c,i)=>`<button data-v="${i}" class="${i===2?'on':''}">${c.toFixed(3)}</button>`).join('')}</div><span class="hint">mol dm⁻³</span></div><div class="cvh"></div><div class="read" data-r></div>`;
+ const rnd=seeded(11),pts=Array.from({length:24},(_,i)=>({x:(i%6)/5,y:Math.floor(i/6)/3,p:rnd()*6,jx:rnd()-.5,jy:rnd()-.5}));let tt=0;
+ const calc=()=>{const c=CS[ci];let h=c;if(acid!=='HCl'){const K=1.8e-5;h=(-K+Math.sqrt(K*K+4*K*c))/2}return{c,h,pH:-Math.log10(h),f:h/c}};
+ const cv=mkCanvas(el.querySelector('.cvh'),560,280,draw);
+ function draw(){const x=cv.ctx,p=P(),r=calc();cv.begin();rr(x,0,0,560,280,14);x.fillStyle=p.bg2;x.fill();
+  x.fillStyle=p.bench;x.fillRect(0,232,560,48);
+  // beaker
+  const bx=36,by=70,bw=120,bh=160;x.fillStyle=uiCol(r.pH,.82);x.fillRect(bx+4,by+48,bw-8,bh-52);
+  x.strokeStyle=p.glassE;x.lineWidth=3;x.beginPath();x.moveTo(bx-6,by);x.lineTo(bx,by+6);x.lineTo(bx,by+bh);x.lineTo(bx+bw,by+bh);x.lineTo(bx+bw,by+6);x.lineTo(bx+bw+6,by);x.stroke();
+  for(let i=1;i<4;i++){x.beginPath();x.moveTo(bx+bw-18,by+bh-i*32);x.lineTo(bx+bw-6,by+bh-i*32);x.lineWidth=1.5;x.stroke()}
+  // pH probe + meter
+  x.fillStyle='#39414f';x.fillRect(bx+28,by-30,10,150);ball(x,bx+33,by+124,9,'#9fb3c8');
+  x.strokeStyle='#39414f';x.lineWidth=3;x.beginPath();x.moveTo(bx+33,by-30);x.quadraticCurveTo(bx+40,by-60,bx+100,by-52);x.stroke();
+  rr(x,bx+96,by-74,86,46,8);x.fillStyle='#1d2433';x.fill();rr(x,bx+104,by-68,70,30,5);x.fillStyle='#b9f6c4';x.fill();txt(x,r.pH.toFixed(2),bx+139,by-53,20,'#123',`center`,700,'Sora');txt(x,'pH meter',bx+139,by-84,12.5,p.mut,'center',700);
+  // electrodes & bulb
+  x.strokeStyle='#777';x.lineWidth=5;x.beginPath();x.moveTo(bx+78,by+130);x.lineTo(bx+78,by-6);x.moveTo(bx+100,by+130);x.lineTo(bx+100,by-6);x.stroke();
+  x.strokeStyle=p.mut;x.lineWidth=2;x.beginPath();x.moveTo(bx+78,by-6);x.lineTo(bx+78,26);x.lineTo(248,26);x.moveTo(bx+100,by-6);x.lineTo(bx+100,40);x.lineTo(232,40);x.lineTo(232,118);x.stroke();
+  const br=clamp(Math.log10(r.h*1e4)/4,0,1);const g=x.createRadialGradient(248,60,2,248,60,60);g.addColorStop(0,`rgba(255,220,90,${.9*br})`);g.addColorStop(1,'rgba(255,220,90,0)');x.fillStyle=g;x.beginPath();x.arc(248,60,60,0,7);x.fill();
+  x.fillStyle=br>.05?`rgb(255,${200+40*br|0},${80+80*br|0})`:'#d9dde6';x.strokeStyle=p.mut;x.beginPath();x.arc(248,56,16,0,7);x.fill();x.stroke();x.fillStyle='#888';x.fillRect(241,70,14,12);
+  x.strokeStyle=p.mut;x.beginPath();x.moveTo(248,82);x.lineTo(248,118);x.lineTo(240,118);x.stroke();x.fillStyle=p.ink;x.fillRect(222,112,8,14);x.fillRect(234,106,4,26);txt(x,'conductivity',248,148,13,p.mut,'center');
+  // zoom circle
+  const cx=430,cy=124,R=104;x.save();x.beginPath();x.arc(cx,cy,R,0,7);x.fillStyle=uiCol(r.pH,.14);x.fill();x.clip();
+  const k=Math.round(r.f*24);
+  pts.forEach((q,i)=>{const X=cx-72+q.x*144+Math.sin(tt*1.3+q.p)*4+q.jx*6,Y=cy-58+q.y*116+Math.cos(tt*1.1+q.p)*4+q.jy*6;
+   if(i<k){ball(x,X+10,Y+6,11,acid==='HCl'?'#2ea36b':'#d98a2b',acid==='HCl'?'Cl⁻':'A⁻');ball(x,X-11,Y-9,7,'#e0483e','H⁺')}
+   else{ball(x,X+7,Y,11,'#d98a2b','A');ball(x,X-9,Y,7,'#e8eaf2','H','#333')}});x.restore();
+  x.strokeStyle=p.glassE;x.lineWidth=3;x.beginPath();x.arc(cx,cy,R,0,7);x.stroke();
+  x.beginPath();x.moveTo(bx+bw-10,by+90);x.lineTo(cx-R+6,cy+30);x.setLineDash([4,4]);x.lineWidth=1.5;x.stroke();x.setLineDash([]);
+  txt(x,k>=24?'All 24 molecules ionised':k>0?`${k} of 24 molecules ionised`:`about 1 in ${Math.round(1/r.f)} molecules ionised`,cx,cy+R+14,13.5,p.ink,'center',700);
+  txt(x,'magnified view · water not shown',cx,26,12.5,p.mut,'center')}
+ function read(){const r=calc();el.querySelector('[data-r]').innerHTML=`<div>pH<b>${r.pH.toFixed(2)}</b></div><div>[H⁺] / mol dm⁻³<b>${sciH(r.h)}</b></div><div>Ionised<b>${(r.f*100).toFixed(r.f>.999?0:1)} %</b></div><div>Universal indicator<b style="color:${uiCol(r.pH)}">●&nbsp;${r.pH<3?'red':r.pH<5?'orange':r.pH<6.5?'yellow':'green'}</b></div>`}
+ seg(el,'a',v=>{acid=v;read();draw()});seg(el,'c',v=>{ci=+v;read();draw()});read();
+ animate(el,dt=>{if(RM)return;tt+=dt;draw()})};
+
+/* ===== 4. titration ===== */
+SIMS.titr=el=>{const STARTS=[0,40,110,75,230,15,60,95];let fl=0,r=STARTS[0],i0=r,hold=null,drops=[],tt=0,flash=0;
+ el.innerHTML=`<div class="cvh"></div><div class="ctl"><button class="sbtn pri" data-a="tap">Hold to open tap</button><button class="sbtn" data-a="half">+0.50 cm³</button><button class="sbtn" data-a="drop">+1 drop (0.05 cm³)</button><button class="sbtn" data-a="rec">Record result</button><button class="sbtn" data-a="new">New flask &amp; refill</button><button class="sbtn" data-a="del">Delete last row</button></div><div class="read" data-r></div><div class="scroll"><table class="res" data-t></table></div><p class="hint" data-msg style="margin:8px 0 0">Tip: open the tap for the rough titration, then add drop by drop near the end-point. Swirl is automatic.</p>`;
+ const added=()=>r-i0, END=2000, done=()=>added()>=END;
+ const cv=mkCanvas(el.querySelector('.cvh'),560,360,draw);
+ const Ys=v=>24+v*3.6; // v in cm3 -> y
+ function draw(){const x=cv.ctx,p=P();cv.begin();rr(x,0,0,560,360,14);x.fillStyle=p.bg2;x.fill();
+  // stand
+  x.fillStyle=p.mut;x.fillRect(70,14,8,330);x.fillRect(40,338,140,8);x.fillRect(74,120,80,6);
+  const bx=160,bw=22,rv=r/100;
+  // burette liquid
+  x.fillStyle='rgba(170,200,240,.55)';x.fillRect(bx-bw/2+2,Ys(rv),bw-4,Ys(50)-Ys(rv));x.fillRect(bx-3,Ys(50),6,30);
+  x.strokeStyle=p.glassE;x.lineWidth=2.5;x.strokeRect(bx-bw/2,14,bw,Ys(50)-14);x.beginPath();x.moveTo(bx-bw/2,Ys(50));x.lineTo(bx-4,Ys(50)+12);x.lineTo(bx-3,Ys(50)+44);x.moveTo(bx+bw/2,Ys(50));x.lineTo(bx+4,Ys(50)+12);x.lineTo(bx+3,Ys(50)+44);x.stroke();
+  for(let v=0;v<=50;v++){const y=Ys(v);x.strokeStyle=p.ink;x.lineWidth=v%5?1:1.6;x.beginPath();x.moveTo(bx-bw/2,y);x.lineTo(bx-bw/2+(v%5?5:9),y);x.stroke();if(v%10===0)txt(x,v,bx-bw/2-6,y,11,p.mut,'right')}
+  // tap
+  const ty=Ys(50)+22;x.fillStyle=hold?'#1f9d55':'#555c70';rr(x,bx-14,ty-5,28,10,4);x.fill();
+  // flask
+  const fx=bx,fy=262;const col=done()?'rgba(225,235,250,.45)':`rgba(236,64,150,${flash>0?.25:.78})`;
+  x.beginPath();x.moveTo(fx-12,fy);x.lineTo(fx-12,fy+22);x.lineTo(fx-50,fy+72);x.lineTo(fx+50,fy+72);x.lineTo(fx+12,fy+22);x.lineTo(fx+12,fy);
+  x.save();x.clip();x.fillStyle=col;x.fillRect(fx-55,fy+40+Math.sin(tt*4)*1.5,110,40);x.restore();
+  x.strokeStyle=p.glassE;x.lineWidth=2.5;x.beginPath();x.moveTo(fx-12,fy);x.lineTo(fx-12,fy+22);x.lineTo(fx-50,fy+72);x.lineTo(fx+50,fy+72);x.lineTo(fx+12,fy+22);x.lineTo(fx+12,fy);x.stroke();
+  x.fillStyle='#fff';x.strokeStyle=p.line;rr(x,fx-75,fy+74,150,8,2);x.fill();x.stroke();
+  drops.forEach(d=>{x.fillStyle='rgba(150,190,240,.9)';x.beginPath();x.arc(bx,d.y,3,0,7);x.fill()});
+  // lens
+  const lx=400,ly=140,R=100;x.save();x.beginPath();x.arc(lx,ly,R,0,7);x.fillStyle=p.bg;x.fill();x.clip();
+  const ppc=48;x.fillStyle='rgba(170,200,240,.55)';x.fillRect(lx-50,ly+4,100,R);
+  for(let v=Math.floor((rv-2.2)*10);v<=Math.ceil((rv+2.2)*10);v++){if(v<0||v>500)continue;const y=ly+(v/10-rv)*ppc;x.strokeStyle=p.ink;x.lineWidth=v%10?1:2;x.beginPath();x.moveTo(lx-50,y);x.lineTo(lx-50+(v%10?18:v%5?26:34),y);x.stroke();if(v%10===0)txt(x,v/10,lx-6,y,15,p.ink,'left',700,'Sora')}
+  x.strokeStyle='rgba(40,70,140,.9)';x.lineWidth=2.5;x.beginPath();x.moveTo(lx-50,ly-6);x.quadraticCurveTo(lx,ly+16,lx+50,ly-6);x.stroke();
+  x.restore();x.strokeStyle=p.glassE;x.lineWidth=4;x.beginPath();x.arc(lx,ly,R,0,7);x.stroke();
+  txt(x,'meniscus close-up',lx,ly+R+16,13,p.mut,'center');txt(x,'read the bottom of the meniscus',lx,ly+R+32,12,p.mut,'center');
+  x.strokeStyle=p.line;x.setLineDash([4,4]);x.lineWidth=1.3;x.beginPath();x.moveTo(bx+bw/2+2,Ys(rv));x.lineTo(lx-R+4,ly);x.stroke();x.setLineDash([])}
+ function read(){el.querySelector('[data-r]').innerHTML=`<div>Burette reading<b>${(r/100).toFixed(2)} cm³</b></div><div>Initial reading this flask<b>${(i0/100).toFixed(2)} cm³</b></div><div>Flask colour<b>${done()?'colourless':'pink'}</b></div>`;
+  const t=S.ans.titr||[];el.querySelector('[data-t]').innerHTML=`<tr><th></th>${t.map((_,j)=>`<th>${j===0?'Rough':'Trial '+j}</th>`).join('')||'<th>—</th>'}</tr><tr><td>Final reading / cm³</td>${t.map(z=>`<td>${z.f.toFixed(2)}</td>`).join('')||'<td></td>'}</tr><tr><td>Initial reading / cm³</td>${t.map(z=>`<td>${z.i.toFixed(2)}</td>`).join('')||'<td></td>'}</tr><tr><td>Titre / cm³</td>${t.map(z=>`<td><b>${(z.f-z.i).toFixed(2)}</b></td>`).join('')||'<td></td>'}</tr>`}
+ function add(h){if(r+h>5000)h=5000-r;if(h<=0)return;const was=done();r+=h;drops.push({y:Ys(50)+44});if(!was&&!done()&&END-added()<120)flash=.35;read()}
+ const msg=t=>{el.querySelector('[data-msg]').textContent=t};
+ el.querySelectorAll('[data-a]').forEach(b=>{const a=b.dataset.a;
+  if(a==='tap'){const on=e=>{e.preventDefault();if(hold)return;hold=setInterval(()=>add(10),50)},off=()=>{clearInterval(hold);hold=null;draw()};b.addEventListener('pointerdown',on);b.addEventListener('pointerup',off);b.addEventListener('pointerleave',off);b.addEventListener('pointercancel',off);b.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){add(10)}});return}
+  b.addEventListener('click',()=>{if(a==='half')add(50);if(a==='drop')add(5);
+   if(a==='rec'){if(added()<=0){msg('Add some acid first.');return}S.ans.titr=S.ans.titr||[];if(S.ans.titr.length>=6){msg('The table is full (rough + 5 trials). Delete a row to record another.');return}S.ans.titr.push({i:i0/100,f:r/100});save();msg(done()?'Result recorded. Press “New flask & refill” for the next titration.':'Recorded, but the flask was still pink — the end-point had not been reached.')}
+   if(a==='new'){fl=(fl+1)%STARTS.length;r=STARTS[fl];i0=r;msg('Fresh 25.0 cm³ of NaOH with phenolphthalein; burette refilled.')}
+   if(a==='del'){(S.ans.titr||[]).pop();save()}
+   read();draw()})});
+ window.addEventListener('paper-reset',()=>{read();draw()});
+ read();animate(el,dt=>{tt+=dt;if(flash>0)flash-=dt;drops.forEach(d=>d.y+=dt*260);drops=drops.filter(d=>d.y<300);draw()})};
+
+/* ===== 5. NO2 / N2O4 equilibrium ===== */
+SIMS.equil=el=>{let T=25,V=100,cat=false,nA=0,nB=0,t=0,hist=[],acc=0;const N0=.002;
+ const K=Tc=>170*Math.exp(6880*(1/(Tc+273.15)-1/298.15));
+ const eqm=()=>{const tot=nA+2*nB,Vd=V/1000,k=K(T),c=tot/Vd;const a=(-1+Math.sqrt(1+8*k*c))/(4*k);nA=a*Vd;nB=(tot-nA)/2};
+ function reset(){nA=N0;nB=0;V=100;T=25;eqm();t=0;hist=[];sync()}
+ el.innerHTML=`<div class="cvh"></div><div class="ctl"><label class="rg">Temperature <input type="range" min="0" max="100" value="25" data-t><output>25 °C</output></label><label class="rg">Volume <input type="range" min="40" max="100" step="5" value="100" data-v><output>100 cm³</output></label></div><div class="ctl"><button class="sbtn" data-a="inj">Inject NO₂</button><button class="sbtn" data-a="cat">Catalyst: off</button><button class="sbtn" data-a="rst">Reset</button></div><div class="read" data-r></div>`;
+ const ti=el.querySelector('[data-t]'),vi=el.querySelector('[data-v]');
+ function sync(){ti.value=T;vi.value=V;ti.nextElementSibling.textContent=T+' °C';vi.nextElementSibling.textContent=V+' cm³'}
+ const rnd=seeded(3);const parts=Array.from({length:120},()=>({x:rnd(),y:rnd(),vx:rnd()-.5,vy:rnd()-.5}));
+ const cv=mkCanvas(el.querySelector('.cvh'),560,330,draw);
+ function draw(){const x=cv.ctx,p=P();cv.begin();rr(x,0,0,560,330,14);x.fillStyle=p.bg2;x.fill();
+  const Vd=V/1000,cA=nA/Vd,cB=nB/Vd;
+  // water bath
+  const hot=T/100;x.fillStyle=`rgba(${lerp(80,230,hot)|0},${lerp(150,90,hot)|0},${lerp(230,70,hot)|0},.16)`;rr(x,14,18,400,128,12);x.fill();
+  txt(x,`water bath ${T} °C`,26,32,12.5,p.mut,'left',700);
+  // syringe
+  const x0=40,L=320,yT=56,h=62,xp=x0+L*V/100;
+  x.fillStyle=`rgba(150,70,20,${clamp(cA/.03,0,1)*.85})`;x.fillRect(x0,yT,xp-x0,h);
+  x.save();x.beginPath();x.rect(x0,yT,xp-x0,h);x.clip();
+  const nAv=Math.round(nA/N0*44),nBv=Math.round(nB/N0*44);
+  for(let i=0;i<Math.min(120,nAv+nBv);i++){const q=parts[i],px=x0+6+q.x*(xp-x0-12),py=yT+6+q.y*(h-12);
+   if(i<nAv){ball(x,px,py,4.2,'#b8501f')}else{ball(x,px-3,py,3.6,'#e9e3dc');ball(x,px+3,py,3.6,'#e9e3dc')}}
+  x.restore();
+  x.strokeStyle=p.glassE;x.lineWidth=2.5;x.strokeRect(x0,yT,L,h);x.fillStyle=p.mut;x.fillRect(x0-14,yT+h/2-4,14,8);
+  for(let v=10;v<=100;v+=10){x.beginPath();x.moveTo(x0+L*v/100,yT+h);x.lineTo(x0+L*v/100,yT+h-8);x.lineWidth=1.2;x.stroke()}
+  x.fillStyle=dark()?'#5a6385':'#9aa3ba';x.fillRect(xp,yT+4,8,h-8);x.fillRect(xp,yT+h/2-4,L-(xp-x0)+40,8);x.fillRect(x0+L+40,yT+8,8,h-16);
+  // legend
+  ball(x,440,40,6,'#b8501f');txt(x,'NO₂ (brown)',452,40,13,p.ink);ball(x,437,62,5,'#e9e3dc');ball(x,445,62,5,'#e9e3dc');txt(x,'N₂O₄ (colourless)',456,62,13,p.ink);
+  const Q=cB/(cA*cA),k=K(T),dir=Math.abs(Math.log(Q/k))<.03?'at equilibrium':Q<k?'shifting right →':'← shifting left';txt(x,dir,436,96,15,Math.abs(Math.log(Q/k))<.03?'#1f9d55':'#e07a10','left',700,'Sora');
+  txt(x,'dots not to scale',436,118,11.5,p.mut);
+  // graph
+  const gx=56,gy=170,gw=480,gh=130;const ymax=Math.max(.02,...hist.map(h=>Math.max(h[1],h[2])))*1.15;
+  x.strokeStyle=p.line;x.lineWidth=1;x.strokeRect(gx,gy,gw,gh);for(let i=1;i<4;i++){x.beginPath();x.moveTo(gx,gy+gh*i/4);x.lineTo(gx+gw,gy+gh*i/4);x.stroke()}
+  txt(x,ymax.toFixed(3),gx-6,gy+4,11,p.mut,'right');txt(x,'0',gx-6,gy+gh,11,p.mut,'right');txt(x,'concentration / mol dm⁻³ against time (last 40 s)',gx,gy-10,12,p.mut);
+  [[1,'#b8501f'],[2,dark()?'#c9c2ff':'#5b35a8']].forEach(([j,c])=>{x.strokeStyle=c;x.lineWidth=2.5;x.beginPath();hist.forEach((h,i)=>{const X=gx+gw-(t-h[0])/40*gw,Y=gy+gh-h[j]/ymax*gh;i?x.lineTo(X,Y):x.moveTo(X,Y)});x.stroke()});
+  txt(x,'[NO₂]',gx+gw-40,gy+gh+14,12.5,'#b8501f','left',700);txt(x,'[N₂O₄]',gx+gw-100,gy+gh+14,12.5,dark()?'#c9c2ff':'#5b35a8','left',700)}
+ function read(){const Vd=V/1000,cA=nA/Vd,cB=nB/Vd;el.querySelector('[data-r]').innerHTML=`<div>[NO₂]<b>${cA.toFixed(4)}</b></div><div>[N₂O₄]<b>${cB.toFixed(4)}</b></div><div>Q<sub>c</sub> = [N₂O₄]/[NO₂]²<b>${(cB/(cA*cA)).toFixed(1)}</b></div><div>K<sub>c</sub> at ${T} °C<b>${K(T).toFixed(1)}</b></div>`}
+ function step(dt){const Vd=V/1000,kr=.05*(cat?5:1),kf=K(T)*kr;let n=Math.ceil(dt/.004),h=dt/n;for(let i=0;i<n;i++){const cA=nA/Vd,cB=nB/Vd,r=kf*cA*cA-kr*cB;let d=r*h*Vd;d=clamp(d,-nB,nA/2);nB+=d;nA-=2*d}t+=dt;acc+=dt;if(acc>.1){acc=0;hist.push([t,nA/Vd,nB/Vd]);while(hist.length&&t-hist[0][0]>40)hist.shift()}}
+ ti.addEventListener('input',()=>{T=+ti.value;sync()});vi.addEventListener('input',()=>{V=+vi.value;sync()});
+ el.querySelectorAll('[data-a]').forEach(b=>b.addEventListener('click',()=>{const a=b.dataset.a;if(a==='inj'&&nA+2*nB<N0*2.2)nA+=N0*.3;if(a==='cat'){cat=!cat;b.textContent='Catalyst: '+(cat?'on':'off');b.classList.toggle('on',cat)}if(a==='rst'){reset();cat=false;const cb=el.querySelector('[data-a="cat"]');cb.textContent='Catalyst: off';cb.classList.remove('on')}}));
+ reset();animate(el,dt=>{step(dt);parts.forEach(q=>{q.x=(q.x+q.vx*dt*.25+1)%1;q.y=clamp(q.y+q.vy*dt*.25,0,1);if(q.y<=0||q.y>=1)q.vy*=-1});draw();read()});draw();read()};
+function dark(){return window.PAPER.dark()}
+
+/* ===== 7. mole machine ===== */
+SIMS.mole=el=>{const SUBS=[
+ {f:'C',n:'carbon (graphite)',M:12.01,w:'12.01',u:'atoms',g:0,c:'#3b3f4a'},
+ {f:'Fe',n:'iron',M:55.85,w:'55.85',u:'atoms',g:0,c:'#8a8f99'},
+ {f:'NaCl',n:'sodium chloride',M:58.44,w:'22.99 + 35.45 = 58.44',u:'formula units',g:0,c:'#f2f4f8'},
+ {f:'C₆H₁₂O₆',n:'glucose',M:180.18,w:'6(12.01) + 12(1.01) + 6(16.00) = 180.18',u:'molecules',g:0,c:'#fff7e0'},
+ {f:'O₂',n:'oxygen',M:32.00,w:'2(16.00) = 32.00',u:'molecules',g:1,c:'#7fb2ff'},
+ {f:'CH₄',n:'methane',M:16.05,w:'12.01 + 4(1.01) = 16.05',u:'molecules',g:1,c:'#ffb37f'},
+ {f:'N₂',n:'nitrogen',M:28.02,w:'2(14.01) = 28.02',u:'molecules',g:1,c:'#9fe0b0'}];let si=0,n=1;
+ el.innerHTML=`<div class="ctl"><div class="seg" data-g="s">${SUBS.map((s,i)=>`<button data-v="${i}" class="${i?'':'on'}">${s.f}</button>`).join('')}</div><label class="rg">Amount <input type="range" min="0.1" max="3" step="0.05" value="1" data-n><output>1.00 mol</output></label></div><div class="cvh"></div><div class="read" data-r></div>`;
+ const rnd=seeded(21),grains=Array.from({length:160},()=>({a:rnd(),b:rnd(),r:rnd()}));
+ const cv=mkCanvas(el.querySelector('.cvh'),560,250,draw);
+ function draw(){const x=cv.ctx,p=P(),s=SUBS[si],m=n*s.M;cv.begin();rr(x,0,0,560,250,14);x.fillStyle=p.bg2;x.fill();x.fillStyle=p.bench;x.fillRect(0,214,560,36);
+  if(!s.g){// balance
+   rr(x,70,170,220,44,8);x.fillStyle='#2a3145';x.fill();rr(x,190,180,86,26,4);x.fillStyle='#b9f6c4';x.fill();txt(x,m.toFixed(2)+' g',233,193,16,'#123','center',700,'Sora');
+   x.fillStyle='#a8b0c4';x.fillRect(120,160,60,10);x.fillRect(84,154,132,8);
+   const cnt=Math.round(clamp(m/(s.M*3)*160,8,160)),hw=Math.sqrt(cnt)*6.5;
+   for(let i=0;i<cnt;i++){const g=grains[i],u=(g.a-.5)*2,X=150+u*hw,Y=152-(1-u*u)*Math.sqrt(cnt)*2.6*g.b;ball(x,X,Y,4.2,s.c)}
+   txt(x,`${s.f} · ${n.toFixed(2)} mol`,150,60,18,p.ink,'center',700,'Sora');txt(x,'on a top-pan balance',150,82,13,p.mut,'center')}
+  else{const V=n*22.7,rad=18*Math.cbrt(V);x.strokeStyle=p.mut;x.lineWidth=1.5;x.beginPath();x.moveTo(170,210);x.quadraticCurveTo(160,170,170,126+(60-rad)*.4);x.stroke();
+   const g=x.createRadialGradient(150,110-rad*.3,4,170,110,rad);g.addColorStop(0,'#fff');g.addColorStop(1,s.c);x.fillStyle=g;x.beginPath();x.ellipse(170,118-rad*.2,rad*.9,rad,0,0,7);x.fill();
+   txt(x,`${V.toFixed(1)} dm³`,170,118-rad*.2,15,'#1a2036','center',700,'Sora');txt(x,`${s.f} gas at STP`,60,40,16,p.ink,'left',700,'Sora')}
+  // particle counter
+  rr(x,330,40,206,130,12);x.fillStyle=p.bg;x.fill();txt(x,'number of '+s.u,433,64,13,p.mut,'center',700);txt(x,sciT(n*6.02e23,2),433,96,22,p.ink,'center',700,'Sora');txt(x,`= ${n.toFixed(2)} × 6.02 × 10²³`,433,126,13,p.mut,'center');txt(x,`M = ${s.M.toFixed(2)} g mol⁻¹`,433,152,13,p.ink,'center',700)}
+ function read(){const s=SUBS[si];el.querySelector('[data-r]').innerHTML=`<div>Substance<b>${s.f}</b>${s.n}</div><div>Molar mass<b>${s.M.toFixed(2)} g mol⁻¹</b>${s.w}</div><div>Mass = n × M<b>${(n*s.M).toFixed(2)} g</b></div><div>${s.g?'Volume at STP = n × 22.7':'Volume at STP'}<b>${s.g?(n*22.7).toFixed(1)+' dm³':'not a gas'}</b></div>`}
+ const ni=el.querySelector('[data-n]');ni.addEventListener('input',()=>{n=+ni.value;ni.nextElementSibling.textContent=n.toFixed(2)+' mol';read();draw()});seg(el,'s',v=>{si=+v;read();draw()});read()};
+
+
+/* ===== HCl reactions bench ===== */
+SIMS.hcl=el=>{const R=[
+ {l:'Magnesium ribbon',type:'metal',gen:'acid + metal → salt + hydrogen',eq:'Mg(s) + 2HCl(aq) → MgCl₂(aq) + H₂(g)',obs:'Rapid fizzing; the ribbon shrinks and disappears; the tube feels warm.',gas:'H₂',test:'Hold a lighted splint at the mouth of the tube: a squeaky pop.',solid:'ribbon',bub:1},
+ {l:'Magnesium oxide',type:'metal oxide (a base)',gen:'acid + metal oxide → salt + water',eq:'MgO(s) + 2HCl(aq) → MgCl₂(aq) + H₂O(l)',obs:'The white powder dissolves to give a colourless solution. No gas.',gas:null,solid:'powder',bub:0},
+ {l:'Magnesium carbonate',type:'metal carbonate',gen:'acid + carbonate → salt + water + carbon dioxide',eq:'MgCO₃(s) + 2HCl(aq) → MgCl₂(aq) + H₂O(l) + CO₂(g)',obs:'Fizzing; the white solid dissolves.',gas:'CO₂',test:'Bubble the gas through limewater: it turns milky (cloudy).',solid:'powder',bub:1},
+ {l:'Sodium hydroxide solution',type:'alkali (a soluble base)',gen:'acid + alkali → salt + water (neutralisation)',eq:'NaOH(aq) + HCl(aq) → NaCl(aq) + H₂O(l)   ionic: H⁺(aq) + OH⁻(aq) → H₂O(l)',obs:'No visible change, but the temperature rises (exothermic). Universal indicator changes from red to green at neutral.',gas:null,solid:null,bub:0}];
+ let i=0,t=0,test=0;
+ el.innerHTML=`<div class="ctl"><div class="seg" data-g="r">${R.map((r,j)=>`<button data-v="${j}" class="${j?'':'on'}">${r.l}</button>`).join('')}</div><button class="sbtn pri" data-x>Test the gas</button><button class="sbtn" data-y>Replay</button></div><div class="cvh"></div><div class="read" data-r></div>`;
+ const cv=mkCanvas(el.querySelector('.cvh'),560,260,draw);const rnd=seeded(4),bb=Array.from({length:40},()=>({x:rnd(),p:rnd(),s:rnd()}));
+ function draw(){const x=cv.ctx,p=P(),r=R[i],k=clamp(t/4,0,1);cv.begin();rr(x,0,0,560,260,14);x.fillStyle=p.bg2;x.fill();x.fillStyle=p.bench;x.fillRect(0,226,560,34);
+  // rack + tube
+  x.fillStyle=dark()?'#5a4a35':'#b88a55';x.fillRect(90,170,200,14);x.fillRect(100,184,8,42);x.fillRect(272,184,8,42);
+  const tx=160,tw=56,ty=30,th=180;const liq=r.solid===null?(k<1?uiCol(lerp(1,7,k),.75):uiCol(7,.75)):'rgba(170,200,240,.45)';
+  x.save();x.beginPath();x.moveTo(tx,ty);x.lineTo(tx,ty+th-tw/2);x.arc(tx+tw/2,ty+th-tw/2,tw/2,Math.PI,0,true);x.lineTo(tx+tw,ty);x.clip();
+  x.fillStyle=r.solid===null?uiCol(lerp(1,7,k),.75):liq;x.fillRect(tx,ty+70,tw,th);
+  if(r.solid==='ribbon'){const L=lerp(70,0,k);x.fillStyle='#aeb3bf';x.fillRect(tx+20,ty+th-20-L,8,L)}
+  if(r.solid==='powder'){const n=Math.round(lerp(26,0,k));for(let j=0;j<n;j++){x.fillStyle='#f6f6f6';x.beginPath();x.arc(tx+10+bb[j].x*36,ty+th-12-bb[j].s*10,3,0,7);x.fill()}}
+  if(r.bub&&k<1){bb.forEach(b=>{const ph=(b.p+t*.7)%1;x.strokeStyle='rgba(255,255,255,.9)';x.lineWidth=1.5;x.beginPath();x.arc(tx+8+b.x*40,ty+th-14-ph*(th-90),2+b.s*3,0,7);x.stroke()})}
+  x.restore();x.strokeStyle=p.glassE;x.lineWidth=3;x.beginPath();x.moveTo(tx,ty);x.lineTo(tx,ty+th-tw/2);x.arc(tx+tw/2,ty+th-tw/2,tw/2,Math.PI,0,true);x.lineTo(tx+tw,ty);x.stroke();
+  txt(x,'dilute HCl'+(r.solid===null?' + universal indicator':''),tx+tw/2,16,13,p.mut,'center',700);
+  // thermometer
+  const rise=r.solid===null||r.solid==='ribbon'?k*(r.solid===null?6:4):0;x.fillStyle='rgba(255,255,255,.8)';rr(x,250,40,10,130,5);x.fill();x.strokeStyle=p.mut;x.lineWidth=1;x.stroke();x.fillStyle='#e0483e';const hh=40+rise*8;x.fillRect(253,170-hh,4,hh);x.beginPath();x.arc(255,172,7,0,7);x.fill();txt(x,`${(22+rise).toFixed(0)} °C`,268,60,14,p.ink,'left',700);
+  // gas test panel
+  rr(x,330,20,210,196,12);x.fillStyle=p.bg;x.fill();txt(x,'gas test',435,40,13,p.mut,'center',700);
+  if(!r.gas){txt(x,'no gas produced',435,120,16,p.mut,'center',700)}
+  else if(r.gas==='H₂'){x.strokeStyle='#8a5a2b';x.lineWidth=6;x.beginPath();x.moveTo(380,180);x.lineTo(460,110);x.stroke();const f=test>0?1:.6;x.fillStyle=`rgba(255,${test>0?220:150},60,${f})`;x.beginPath();x.ellipse(468,102,10*f+4,16*f+4,.7,0,7);x.fill();if(test>0){txt(x,'POP!',480,62,24,'#e07a10','center',700,'Sora');txt(x,'hydrogen',435,200,15,p.ink,'center',700)}else txt(x,'press “Test the gas”',435,200,13,p.mut,'center')}
+  else{const milky=test>0?clamp(test/1.5,0,1):0;rr(x,410,70,50,120,10);x.fillStyle=`rgba(${lerp(200,245,milky)|0},${lerp(225,245,milky)|0},${lerp(240,240,milky)|0},${.4+milky*.55})`;x.fill();x.strokeStyle=p.glassE;x.lineWidth=2;x.stroke();x.strokeStyle=p.mut;x.lineWidth=3;x.beginPath();x.moveTo(360,50);x.lineTo(435,50);x.lineTo(435,170);x.stroke();
+   if(test>0)for(let j=0;j<8;j++){const ph=(t*.8+j/8)%1;x.strokeStyle='rgba(255,255,255,.9)';x.lineWidth=1.3;x.beginPath();x.arc(435+Math.sin(j)*6,170-ph*90,3,0,7);x.stroke()}
+   txt(x,test>1.5?'limewater turns milky → CO₂':'limewater',435,204,13,test>1.5?p.ink:p.mut,'center',700)}}
+ function read(){const r=R[i];el.querySelector('[data-r]').innerHTML=`<div style="grid-column:1/-1">Type of reaction<b>${r.gen}</b></div><div style="grid-column:1/-1">Equation<b style="font-size:16px">${r.eq}</b></div><div style="grid-column:1/-1">Observations<b style="font-size:16px">${r.obs}</b></div><div style="grid-column:1/-1">Gas test<b style="font-size:16px">${r.gas?r.test:'no gas is produced'}</b></div>`;el.querySelector('[data-x]').disabled=!r.gas}
+ seg(el,'r',v=>{i=+v;t=0;test=0;read();draw()});el.querySelector('[data-x]').addEventListener('click',()=>{test=.01});el.querySelector('[data-y]').addEventListener('click',()=>{t=0;test=0});
+ read();animate(el,dt=>{t+=dt;if(test>0)test+=dt;draw()})};
+
+/* ===== limiting reagent mixer ===== */
+SIMS.limit=el=>{let nH=6,nO=4,tt=0;
+ el.innerHTML=`<div class="ctl"><label class="rg">H₂ molecules <input type="range" min="0" max="12" value="6" data-h><output>6</output></label><label class="rg">O₂ molecules <input type="range" min="0" max="8" value="4" data-o><output>4</output></label></div><div class="cvh"></div><div class="read" data-r></div>`;
+ const cv=mkCanvas(el.querySelector('.cvh'),560,250,draw);const rnd=seeded(8),pos=Array.from({length:30},()=>({x:rnd(),y:rnd(),p:rnd()*6}));
+ const calc=()=>{const e=Math.min(Math.floor(nH/2),nO);return{e,w:2*e,lh:nH-2*e,lo:nO-e}};
+ function box(x,X,Y,list){const p=P();rr(x,X,Y,230,190,14);x.fillStyle=p.bg;x.fill();x.strokeStyle=p.line;x.lineWidth=1.5;x.stroke();
+  list.forEach((m,j)=>{const q=pos[j%30],cx=X+24+((j%6)/5)*182+Math.sin(tt+q.p)*3,cy=Y+28+Math.floor(j/6)*36+Math.cos(tt*1.2+q.p)*3;
+   if(m==='H2'){ball(x,cx-6,cy,7,'#8fa3c7','H');ball(x,cx+6,cy,7,'#8fa3c7','H')}
+   if(m==='O2'){ball(x,cx-8,cy,10,'#e0483e','O');ball(x,cx+8,cy,10,'#e0483e','O')}
+   if(m==='H2O'){ball(x,cx-11,cy+8,6,'#8fa3c7');ball(x,cx+11,cy+8,6,'#8fa3c7');ball(x,cx,cy,10,'#e0483e','O')}})}
+ function draw(){const x=cv.ctx,p=P(),c=calc();cv.begin();rr(x,0,0,560,250,14);x.fillStyle=p.bg2;x.fill();
+  box(x,14,36,[...Array(nH).fill('H2'),...Array(nO).fill('O2')]);box(x,316,36,[...Array(c.w).fill('H2O'),...Array(c.lh).fill('H2'),...Array(c.lo).fill('O2')]);
+  txt(x,'before',129,20,14,p.mut,'center',700);txt(x,'after',431,20,14,p.mut,'center',700);
+  x.strokeStyle=p.ink;x.fillStyle=p.ink;x.lineWidth=3;x.beginPath();x.moveTo(256,130);x.lineTo(300,130);x.stroke();x.beginPath();x.moveTo(306,130);x.lineTo(294,123);x.lineTo(294,137);x.fill();
+  txt(x,c.e===0?'no reaction':(c.lh===0&&c.lo===0?'exact ratio':(c.lh>0?'O₂ runs out':'H₂ runs out')),280,240,13,p.ink,'center',700)}
+ function read(){const c=calc();const lim=c.e===0?'—':c.lh===0&&c.lo===0?'neither (exact 2 : 1 ratio)':c.lh>0?'O₂':'H₂';el.querySelector('[data-r]').innerHTML=`<div>Limiting reagent<b>${lim}</b></div><div>Water formed<b>${c.w} molecules</b></div><div>H₂ left over<b>${c.lh}</b></div><div>O₂ left over<b>${c.lo}</b></div>`}
+ const hi=el.querySelector('[data-h]'),oi=el.querySelector('[data-o]');hi.addEventListener('input',()=>{nH=+hi.value;hi.nextElementSibling.textContent=nH;read();draw()});oi.addEventListener('input',()=>{nO=+oi.value;oi.nextElementSibling.textContent=nO;read();draw()});
+ read();animate(el,dt=>{if(RM)return;tt+=dt;draw()})};
+
+/* ===== displacement grid ===== */
+SIMS.disp=el=>{const M=[{s:'Mg',n:'magnesium',r:3,dep:'#9aa0a8'},{s:'Zn',n:'zinc',r:2,dep:'#8d939c'},{s:'Fe',n:'iron',r:1,dep:'#3b3d42'},{s:'Cu',n:'copper',r:0,dep:'#b8683a'}];
+ const SOL={Mg:{c:'rgba(225,235,250,.5)',n:'colourless'},Zn:{c:'rgba(225,235,250,.5)',n:'colourless'},Fe:{c:'rgba(150,210,140,.6)',n:'pale green'},Cu:{c:'rgba(60,130,230,.7)',n:'blue'}};
+ const seen=new Set();let cur=null;
+ el.innerHTML=`<div class="scroll"><table class="res dgrid"><tr><th>metal ↓ / solution →</th>${M.map(m=>`<th>${m.s}SO₄ (${SOL[m.s].n})</th>`).join('')}</tr>${M.map((a,i)=>`<tr><th>${a.n}</th>${M.map((b,j)=>`<td>${i===j?'—':`<button class="sbtn" data-c="${i},${j}" style="width:100%">test</button>`}</td>`).join('')}</tr>`).join('')}</table></div><div class="oxcard" data-o style="margin-top:12px"><p class="hint" style="margin:0;grid-column:1/-1">Tap “test” in any cell.</p></div><p class="hint" data-tally style="margin:8px 0 0"></p>`;
+ function show(i,j){const a=M[i],b=M[j],re=a.r>b.r;const solAfter=re?(b.s==='Cu'&&a.s==='Fe'?SOL.Fe:b.s==='Fe'?{c:'rgba(225,235,250,.5)',n:'colourless'}:b.s==='Cu'?{c:'rgba(225,235,250,.5)',n:'colourless'}:SOL[b.s]):SOL[b.s];
+  const obs=!re?'No reaction: the metal is less reactive than the metal in the solution.':`A ${b.s==='Cu'?'brown-pink':b.s==='Fe'?'dark grey':'grey'} coating of ${b.n} forms on the ${a.n}${SOL[b.s].n!==solAfter.n?`; the ${SOL[b.s].n} solution becomes ${solAfter.n}`:''}.`;
+  el.querySelector('[data-o]').innerHTML=`<svg viewBox="0 0 120 150" width="120" aria-hidden="true"><rect x="30" y="40" width="60" height="96" rx="8" fill="${re?solAfter.c:SOL[b.s].c}"/><rect x="54" y="10" width="12" height="118" fill="#a8aeb9"/>${re?`<rect x="52" y="60" width="16" height="68" fill="${b.dep}" opacity=".9"/>`:''}<path d="M26 30 v100 a10 10 0 0 0 10 10 h48 a10 10 0 0 0 10 -10 v-100" fill="none" stroke="currentColor" stroke-width="3" opacity=".55"/></svg><dl><dt>Test</dt><dd>${a.n} in ${b.s}SO₄(aq)</dd><dt>Result</dt><dd>${re?'Displacement reaction':'No reaction'}</dd><dt>Observation</dt><dd>${obs}</dd>${re?`<dt>Ionic equation</dt><dd>${a.s}(s) + ${b.s}²⁺(aq) → ${a.s}²⁺(aq) + ${b.s}(s)</dd><dt>Oxidised / reduced</dt><dd>${a.s} is oxidised (loses electrons); ${b.s}²⁺ is reduced</dd>`:''}</dl>`;
+  seen.add(i+','+j);const btn=el.querySelector(`[data-c="${i},${j}"]`);btn.textContent=re?'✓ reacts':'✗ none';btn.classList.toggle('on',re);
+  const tally=M.map((m,k)=>`${m.s}: ${[0,1,2,3].filter(q=>q!==k&&seen.has(k+','+q)&&M[k].r>M[q].r).length} reaction(s)`).join(' · ');el.querySelector('[data-tally]').textContent=`Tested ${seen.size} of 12 · ${tally}`}
+ el.querySelectorAll('[data-c]').forEach(b=>b.addEventListener('click',()=>{const [i,j]=b.dataset.c.split(',').map(Number);show(i,j)}))};
+
+/* ===== voltaic cell ===== */
+SIMS.cell=el=>{const MET=[{s:'Mg',E:-2.37,z:2,c:'rgba(225,235,250,.5)',m:'#a8aeb9'},{s:'Zn',E:-.76,z:2,c:'rgba(225,235,250,.5)',m:'#9ea4ad'},{s:'Fe',E:-.45,z:2,c:'rgba(150,210,140,.55)',m:'#5b5f66'},{s:'Pb',E:-.13,z:2,c:'rgba(225,235,250,.5)',m:'#6f7480'},{s:'Cu',E:.34,z:2,c:'rgba(60,130,230,.6)',m:'#c27443'},{s:'Ag',E:.80,z:1,c:'rgba(225,235,250,.5)',m:'#d6d9de'}];let a=1,b=4,tt=0;
+ el.innerHTML=`<div class="ctl"><span class="rg">Left</span><div class="seg" data-g="l">${MET.map((m,i)=>`<button data-v="${i}" class="${i===1?'on':''}">${m.s}</button>`).join('')}</div><span class="rg">Right</span><div class="seg" data-g="r">${MET.map((m,i)=>`<button data-v="${i}" class="${i===4?'on':''}">${m.s}</button>`).join('')}</div></div><div class="cvh"></div><div class="read" data-r></div>`;
+ const cv=mkCanvas(el.querySelector('.cvh'),560,300,draw);
+ const ion=m=>m.s+(m.z===2?'²⁺':'⁺');
+ function draw(){const x=cv.ctx,p=P(),A=MET[a],B=MET[b],V=Math.abs(B.E-A.E);cv.begin();rr(x,0,0,560,300,14);x.fillStyle=p.bg2;x.fill();x.fillStyle=p.bench;x.fillRect(0,270,560,30);
+  [[70,A],[350,B]].forEach(([X,m])=>{x.fillStyle=m.c;x.fillRect(X+4,170,132,96);x.strokeStyle=p.glassE;x.lineWidth=3;x.beginPath();x.moveTo(X,130);x.lineTo(X,268);x.lineTo(X+140,268);x.lineTo(X+140,130);x.stroke();
+   x.fillStyle=m.m;x.fillRect(X+60,100,20,140);txt(x,m.s,X+96,112,16,p.ink,'left',700,'Sora');txt(x,`${ion(m)}(aq) 1 mol dm⁻³`,X+70,286,12.5,p.mut,'center',700)});
+  // salt bridge
+  x.strokeStyle=dark()?'#d9c9a3':'#c9b48a';x.lineWidth=16;x.lineCap='round';x.beginPath();x.moveTo(170,230);x.lineTo(170,150);x.lineTo(390,150);x.lineTo(390,230);x.stroke();x.lineCap='butt';txt(x,'salt bridge',280,140,12,p.mut,'center',700);
+  // wire + meter
+  x.strokeStyle=p.ink;x.lineWidth=3;x.beginPath();x.moveTo(140,100);x.lineTo(140,40);x.lineTo(240,40);x.moveTo(320,40);x.lineTo(420,40);x.lineTo(420,100);x.stroke();
+  rr(x,240,18,80,46,10);x.fillStyle='#1d2433';x.fill();rr(x,248,26,64,30,5);x.fillStyle='#b9f6c4';x.fill();txt(x,V.toFixed(2)+' V',280,41,16,'#123','center',700,'Sora');
+  if(V>0){const fromL=A.E<B.E;for(let j=0;j<6;j++){const ph=(tt*.35+j/6)%1;let px,py;const path=fromL?[[140,100],[140,40],[420,40],[420,100]]:[[420,100],[420,40],[140,40],[140,100]];const segs=[60,280,60],tot=400;let d=ph*tot;let k=0;while(k<2&&d>segs[k]){d-=segs[k];k++}const f=d/segs[k];px=lerp(path[k][0],path[k+1][0],f);py=lerp(path[k][1],path[k+1][1],f);ball(x,px,py,5,'#ffd166')}
+   const neg=fromL?70:350,pos=fromL?350:70;txt(x,'− negative (oxidation)',neg+70,72,12,'#d64545','center',700);txt(x,'+ positive (reduction)',pos+70,72,12,'#1f9d55','center',700);txt(x,'e⁻ flow →'.replace('→',fromL?'→':'←'),280,88,13,'#e07a10','center',700)}
+  else txt(x,'same metal: no voltage',280,80,13,p.mut,'center',700)}
+ function read(){const A=MET[a],B=MET[b],V=Math.abs(B.E-A.E);const neg=A.E<B.E?A:B,pos=A.E<B.E?B:A;
+  el.querySelector('[data-r]').innerHTML=V?`<div>Cell voltage<b>${V.toFixed(2)} V</b></div><div>Negative electrode<b>${neg.s}</b></div><div>Oxidation<b>${neg.s} → ${ion(neg)} + ${neg.z===2?'2':''}e⁻</b></div><div>Reduction<b>${ion(pos)} + ${pos.z===2?'2':''}e⁻ → ${pos.s}</b></div>`:`<div>Cell voltage<b>0.00 V</b></div>`}
+ seg(el,'l',v=>{a=+v;read();draw()});seg(el,'r',v=>{b=+v;read();draw()});read();animate(el,dt=>{if(RM)return;tt+=dt;draw()})};
+
+/* ===== fractional distillation ===== */
+SIMS.frac=el=>{const F=[
+ {n:'Refinery gas',c:'C₁–C₄',b:'below 25 °C',u:'bottled gas (LPG) for cooking and heating',col:'#9fd3ff'},
+ {n:'Petrol (gasoline)',c:'C₅–C₁₀',b:'about 25–75 °C',u:'fuel for cars',col:'#ffe08a'},
+ {n:'Naphtha',c:'C₇–C₁₂',b:'about 75–150 °C',u:'feedstock for making plastics and other chemicals',col:'#ffc061'},
+ {n:'Kerosene (paraffin)',c:'C₁₀–C₁₆',b:'about 150–250 °C',u:'jet fuel; lamp and stove fuel',col:'#f9a04b'},
+ {n:'Diesel oil',c:'C₁₄–C₂₀',b:'about 250–350 °C',u:'fuel for lorries, buses, trains and generators',col:'#e2803a'},
+ {n:'Fuel oil',c:'C₂₀–C₄₀',b:'about 350–400 °C',u:'fuel for ships and power stations',col:'#a9592b'},
+ {n:'Bitumen',c:'more than C₄₀',b:'above 400 °C',u:'surfacing roads and roofs',col:'#3b2a20'}];let sel=1,tt=0;
+ el.innerHTML=`<div class="ctl"><div class="seg" data-g="f">${F.map((f,i)=>`<button data-v="${i}" class="${i===1?'on':''}">${f.n}</button>`).join('')}</div></div><div class="cvh"></div><div class="read" data-r></div><p class="hint" style="margin:8px 0 0">Going down the column: longer chains, higher boiling points, more viscous, harder to ignite. Boiling ranges are approximate.</p>`;
+ const cv=mkCanvas(el.querySelector('.cvh'),560,360,draw);const rnd=seeded(13),bub=Array.from({length:40},()=>({x:rnd(),p:rnd(),k:Math.floor(rnd()*7)}));
+ function draw(){const x=cv.ctx,p=P();cv.begin();rr(x,0,0,560,360,14);x.fillStyle=p.bg2;x.fill();
+  const cx=150,cw=120,top=24,bot=300,h=(bot-top)/7;
+  const g=x.createLinearGradient(0,top,0,bot);g.addColorStop(0,'rgba(80,150,255,.25)');g.addColorStop(1,'rgba(255,90,40,.35)');x.fillStyle=g;rr(x,cx,top,cw,bot-top,20);x.fill();x.strokeStyle=p.ink;x.lineWidth=3;rr(x,cx,top,cw,bot-top,20);x.stroke();
+  F.forEach((f,i)=>{const y=top+h*(i+.6);x.strokeStyle=p.mut;x.lineWidth=2;x.beginPath();x.moveTo(cx+8,y+10);x.lineTo(cx+cw-8,y+10);x.stroke();
+   x.fillStyle=i===sel?'#ff5a36':p.mut;x.fillRect(cx+cw,y-2,80,8);rr(x,cx+cw+80,y-12,150,26,8);x.fillStyle=i===sel?'#ff5a36':p.bg;x.fill();x.strokeStyle=p.line;x.lineWidth=1;x.stroke();
+   ball(x,cx+cw+96,y+1,7,f.col);txt(x,f.n,cx+cw+108,y+1,12.5,i===sel?'#fff':p.ink,'left',700)});
+  bub.forEach(b=>{const ph=(b.p+tt*.12)%1;const ymax=top+h*(b.k+.6)+8;const y=lerp(bot-8,ymax,ph);x.fillStyle=F[b.k].col;x.globalAlpha=.8*(1-Math.max(0,ph-.85)/.15);x.beginPath();x.arc(cx+14+b.x*(cw-28),y,3.2,0,7);x.fill();x.globalAlpha=1});
+  // furnace
+  x.fillStyle='#3b3f52';rr(x,20,250,100,60,10);x.fill();for(let j=0;j<5;j++){x.fillStyle=`rgba(255,${120+40*Math.sin(tt*6+j)|0},40,.9)`;x.beginPath();x.moveTo(36+j*16,300);x.quadraticCurveTo(42+j*16,268+Math.sin(tt*8+j)*4,48+j*16,300);x.fill()}
+  txt(x,'crude oil heated',70,238,12.5,p.mut,'center',700);x.strokeStyle=p.ink;x.lineWidth=4;x.beginPath();x.moveTo(120,280);x.lineTo(cx,280);x.stroke();
+  txt(x,'cooler ↑',cx+cw/2,14,12,'#2f6fdb','center',700);txt(x,'hotter ↓ ~400 °C',cx+cw/2,318,12,'#d64545','center',700);txt(x,'(the bottom fraction leaves as a residue)',cx+cw/2,340,11,p.mut,'center')}
+ function read(){const f=F[sel];el.querySelector('[data-r]').innerHTML=`<div>Fraction<b>${f.n}</b></div><div>Carbon atoms<b>${f.c}</b></div><div>Boiling range<b>${f.b}</b></div><div style="grid-column:1/-1">Main uses<b style="font-size:16px">${f.u}</b></div>`}
+ seg(el,'f',v=>{sel=+v;read();draw()});read();animate(el,dt=>{if(RM)return;tt+=dt;draw()})};
+
+/* ===== homologous series explorer ===== */
+SIMS.homo=el=>{const SUB=n=>n<=1?'':String(n).split('').map(c=>'₀₁₂₃₄₅₆₇₈₉'[c]).join('');const ST=['meth','eth','prop','but','pent','hex'];
+ const SER={alkane:{min:1,gen:'CₙH₂ₙ₊₂',fg:'none (C–C single bonds only)',bp:[-162,-89,-42,-1,36,69],name:n=>ST[n-1]+'ane',mf:n=>`C${SUB(n)}H${SUB(2*n+2)}`,cf:n=>n===1?'CH₄':n===2?'CH₃CH₃':'CH₃'+'CH₂'.repeat(n-2)+'CH₃'},
+  alkene:{min:2,gen:'CₙH₂ₙ',fg:'C=C double bond',bp:[null,-104,-47,-6,30,63],name:n=>n<=3?ST[n-1]+'ene':ST[n-1]+'-1-ene',mf:n=>`C${SUB(n)}H${SUB(2*n)}`,cf:n=>n===2?'CH₂=CH₂':'CH₂=CH'+'CH₂'.repeat(n-3)+'CH₃'},
+  alcohol:{min:1,gen:'CₙH₂ₙ₊₁OH',fg:'–OH hydroxyl',bp:[65,78,97,118,138,157],name:n=>n<=2?ST[n-1]+'anol':ST[n-1]+'an-1-ol',mf:n=>`C${SUB(n)}H${SUB(2*n+1)}OH`,cf:n=>n===1?'CH₃OH':'CH₃'+'CH₂'.repeat(n-1)+'OH'},
+  acid:{min:1,gen:'CₙH₂ₙ₊₁COOH',fg:'–COOH carboxyl',bp:[101,118,141,164,186,205],name:n=>ST[n-1]+'anoic acid',mf:n=>n===1?'HCOOH':`C${SUB(n-1)}H${SUB(2*n-1)}COOH`,cf:n=>n===1?'HCOOH':'CH₃'+'CH₂'.repeat(n-2)+'COOH'}};
+ let s='alkane',n=3;
+ el.innerHTML=`<div class="ctl"><div class="seg" data-g="s"><button data-v="alkane" class="on">Alkanes</button><button data-v="alkene">Alkenes</button><button data-v="alcohol">Alcohols</button><button data-v="acid">Carboxylic acids</button></div><label class="rg">Carbon atoms <input type="range" min="1" max="6" value="3" data-n><output>3</output></label></div><div class="cvh"></div><div class="read" data-r></div>`;
+ const cv=mkCanvas(el.querySelector('.cvh'),560,320,draw);
+ function atomL(x,X,Y,l,c){x.fillStyle=P().bg2;x.beginPath();x.arc(X,Y,11,0,7);x.fill();txt(x,l,X,Y+1,17,c,'center',700,'Sora')}
+ function draw(){const x=cv.ctx,p=P(),S0=SER[s];cv.begin();rr(x,0,0,560,320,14);x.fillStyle=p.bg2;x.fill();
+  const extraR=s==='alcohol'?2:s==='acid'?2:0;const D=Math.min(64,(500)/(n+extraR+1));const x0=280-D*(n-1+extraR)/2,y0=92;const C=[];for(let i=0;i<n;i++)C.push([x0+i*D,y0]);
+  x.strokeStyle=p.ink;x.lineWidth=2.5;const bond=(a,b,dbl)=>{if(dbl){const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy),ox=-dy/l*4,oy=dx/l*4;x.beginPath();x.moveTo(a[0]+ox,a[1]+oy);x.lineTo(b[0]+ox,b[1]+oy);x.moveTo(a[0]-ox,a[1]-oy);x.lineTo(b[0]-ox,b[1]-oy);x.stroke()}else{x.beginPath();x.moveTo(...a);x.lineTo(...b);x.stroke()}};
+  const L=30,atoms=[];
+  for(let i=0;i<n;i++){let used=(i>0?1:0)+(i<n-1?1:0);if(s==='alkene'&&(i===0||i===1)&&n>=2)used+=1;let right=null,up=null;
+   if(i===n-1&&s==='alcohol'){right='O';used+=1}if(i===n-1&&s==='acid'){up='=O';right='O';used+=3}
+   let h=4-used;const slots=[];if(!up)slots.push('up');slots.push('down');if(i===0)slots.push('left');if(i===n-1&&!right)slots.push('right');
+   const c=C[i];if(i<n-1)bond(c,C[i+1],s==='alkene'&&i===0);
+   for(let k=0;k<h;k++){const sl=slots[k];const t=sl==='up'?[c[0],c[1]-L]:sl==='down'?[c[0],c[1]+L]:sl==='left'?[c[0]-L,c[1]]:[c[0]+L,c[1]];bond(c,t);atoms.push([t,'H',p.mut])}
+   if(up){const t=[c[0],c[1]-L];bond(c,t,true);atoms.push([t,'O','#d64545'])}
+   if(right==='O'){const o=[c[0]+L+6,c[1]],hh=[c[0]+2*L+12,c[1]];bond(c,o);bond(o,hh);atoms.push([o,'O','#d64545']);atoms.push([hh,'H',p.mut])}
+   atoms.push([c,'C',p.ink])}
+  atoms.forEach(([pt,l,c])=>atomL(x,pt[0],pt[1],l,c));
+  txt(x,S0.name(n),280,160,20,p.ink,'center',700,'Sora');
+  // bp chart
+  const gx=60,gy=190,gw=470,gh=100;const vals=S0.bp;const mn=-170,mxv=220,Y=v=>gy+gh-(v-mn)/(mxv-mn)*gh;x.strokeStyle=p.line;x.lineWidth=1;x.beginPath();x.moveTo(gx,Y(0));x.lineTo(gx+gw,Y(0));x.stroke();txt(x,'0 °C',gx-6,Y(0),11,p.mut,'right');txt(x,'boiling point',gx,gy-6,12,p.mut,'left',700);
+  vals.forEach((v,i)=>{if(v==null)return;const X=gx+20+i*(gw-40)/5;x.fillStyle=i+1===n?'#ff5a36':(dark()?'#5f6aa0':'#b8c0da');const y1=Y(Math.max(0,v)),y2=Y(Math.min(0,v));x.fillRect(X-16,y1,32,Math.max(2,y2-y1));txt(x,v+' °C',X,v>=0?y1-9:y2+10,11.5,p.ink,'center',700);txt(x,'C'+SUB(i+1).replace('','')+(i===0?'₁':''),X,gy+gh+14,11.5,p.mut,'center')})}
+ function read(){const S0=SER[s],bp=S0.bp[n-1];el.querySelector('[data-r]').innerHTML=`<div>Name<b>${S0.name(n)}</b></div><div>Molecular formula<b>${S0.mf(n)}</b></div><div>Condensed<b style="font-size:16px">${S0.cf(n)}</b></div><div>General formula<b>${S0.gen}</b></div><div>Functional group<b style="font-size:16px">${S0.fg}</b></div><div>Boiling point<b>${bp} °C · ${bp<25?'gas':'liquid'} at 25 °C</b></div>`}
+ const ni=el.querySelector('[data-n]');const fix=()=>{const mn=SER[s].min;ni.min=mn;if(n<mn)n=mn;ni.value=n;ni.nextElementSibling.textContent=n;read();draw()};
+ ni.addEventListener('input',()=>{n=+ni.value;fix()});seg(el,'s',v=>{s=v;fix()});fix()};
+
+/* mount */
+$$('[data-sim]').forEach(s=>{try{SIMS[s.dataset.sim](s.querySelector('.sb'))}catch(e){s.querySelector('.sb').textContent='This simulation could not start: '+e.message}});
+window.PAPER.mk={mkCanvas,animate,rr,txt,ball,RM};
+}
+</script>
+<script>
+{
+const {clamp,lerp,ease,$$,seeded}=window.PAPER;const {mkCanvas,animate,rr,RM}=window.PAPER.mk;
+/* ---------- drawing kit (virtual 960×540) ---------- */
+const W=960,H=540;
+const T=(x,s,X,Y,sz=30,col='#fff',al='left',wt=700,f='Sora')=>{x.font=`${wt} ${sz}px "${f}", system-ui, sans-serif`;x.fillStyle=col;x.textAlign=al;x.textBaseline='middle';x.fillText(s,X,Y)};
+const sky=(x,a,b)=>{const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,a);g.addColorStop(1,b);x.fillStyle=g;x.fillRect(0,0,W,H)};
+const fade=(p,a=.12,b=.12)=>clamp(Math.min(p/a,(1-p)/b),0,1);
+const inA=(p,s,d=.15)=>ease(clamp((p-s)/d,0,1));
+function cloud(x,X,Y,s,col){x.fillStyle=col;x.beginPath();[[0,0,32],[34,-14,38],[72,0,32],[36,10,32],[-26,8,22],[98,10,22]].forEach(([dx,dy,r])=>{x.moveTo(X+dx*s+r*s,Y+dy*s);x.arc(X+dx*s,Y+dy*s,r*s,0,7)});x.fill()}
+function smoke(x,X,Y,t,col,n=7,spread=1){for(let i=0;i<n;i++){const ph=(t*.22+i/n)%1;x.fillStyle=col.replace('A',((1-ph)*.55).toFixed(2));x.beginPath();x.arc(X+ph*70*spread+Math.sin(ph*7+i)*8,Y-ph*170,8+ph*34,0,7);x.fill()}}
+function chip(x,s,X,Y,bg='rgba(255,255,255,.92)',fg='#141a3c',sz=22,al='left'){x.font=`700 ${sz}px Sora, sans-serif`;const w=x.measureText(s).width+28;const X0=al==='center'?X-w/2:X;rr(x,X0,Y-sz*.85,w,sz*1.7,sz*.85);x.fillStyle=bg;x.fill();T(x,s,X0+14,Y,sz,fg,'left')}
+function atom(x,X,Y,r,col,lab,lc='#fff'){const g=x.createRadialGradient(X-r*.35,Y-r*.4,r*.1,X,Y,r);g.addColorStop(0,'rgba(255,255,255,.9)');g.addColorStop(.3,col);g.addColorStop(1,col);x.fillStyle=g;x.beginPath();x.arc(X,Y,r,0,7);x.fill();if(lab)T(x,lab,X,Y+1,r*.85,lc,'center')}
+function arrow(x,a,b,c,d,col='#fff',w=5){x.strokeStyle=col;x.fillStyle=col;x.lineWidth=w;x.lineCap='round';x.beginPath();x.moveTo(a,b);x.lineTo(c,d);x.stroke();const an=Math.atan2(d-b,c-a);x.beginPath();x.moveTo(c,d);x.lineTo(c-18*Math.cos(an-.45),d-18*Math.sin(an-.45));x.lineTo(c-18*Math.cos(an+.45),d-18*Math.sin(an+.45));x.closePath();x.fill()}
+function factory(x,X,Y,s,t,smk='rgba(70,70,80,A)',col='#2c2f45'){x.fillStyle=col;x.fillRect(X,Y-60*s,150*s,60*s);x.beginPath();for(let i=0;i<3;i++){x.moveTo(X+i*50*s,Y-60*s);x.lineTo(X+i*50*s,Y-90*s);x.lineTo(X+(i+1)*50*s,Y-60*s)}x.fill();x.fillRect(X+110*s,Y-150*s,18*s,90*s);x.fillStyle='rgba(255,200,90,.85)';for(let i=0;i<4;i++)x.fillRect(X+(12+i*24)*s,Y-38*s,12*s,14*s);if(smk)smoke(x,X+119*s,Y-152*s,t,smk,7,s)}
+function taj(x,X,Y,s,stain=0){
+ const shape=()=>{x.beginPath();x.rect(X-230*s,Y-18*s,460*s,18*s);x.rect(X-118*s,Y-150*s,236*s,132*s);x.rect(X-52*s,Y-182*s,104*s,34*s);
+  x.moveTo(X-58*s,Y-180*s);x.bezierCurveTo(X-102*s,Y-232*s,X-66*s,Y-296*s,X,Y-322*s);x.bezierCurveTo(X+66*s,Y-296*s,X+102*s,Y-232*s,X+58*s,Y-180*s);x.closePath();
+  [-1,1].forEach(k=>{const cx=X+k*86*s;x.rect(cx-18*s,Y-176*s,36*s,26*s);x.moveTo(cx-22*s,Y-174*s);x.bezierCurveTo(cx-28*s,Y-196*s,cx-10*s,Y-212*s,cx,Y-218*s);x.bezierCurveTo(cx+10*s,Y-212*s,cx+28*s,Y-196*s,cx+22*s,Y-174*s);x.closePath()});
+  [-1,1].forEach(k=>{const mx=X+k*206*s;x.moveTo(mx-13*s,Y-18*s);x.lineTo(mx-9*s,Y-250*s);x.lineTo(mx+9*s,Y-250*s);x.lineTo(mx+13*s,Y-18*s);x.closePath();x.rect(mx-16*s,Y-252*s,32*s,6*s);x.moveTo(mx-12*s,Y-252*s);x.quadraticCurveTo(mx,Y-282*s,mx+12*s,Y-252*s);[-90,-170].forEach(o=>x.rect(mx-15*s,Y+o*s,30*s,5*s))})};
+ const g=x.createLinearGradient(X-120*s,0,X+120*s,0);g.addColorStop(0,'#f6f3ec');g.addColorStop(.5,'#ffffff');g.addColorStop(1,'#dcd8d0');x.fillStyle=g;shape();x.fill();
+ if(stain>0){x.fillStyle=`rgba(176,138,60,${stain*.5})`;shape();x.fill()}
+ x.fillStyle=stain>0?`rgba(90,80,70,${.2+stain*.2})`:'rgba(120,130,150,.28)';
+ const arch=(cx,by,w,h)=>{x.beginPath();x.moveTo(cx-w/2,by);x.lineTo(cx-w/2,by-h*.62);x.quadraticCurveTo(cx-w/2,by-h,cx,by-h);x.quadraticCurveTo(cx+w/2,by-h,cx+w/2,by-h*.62);x.lineTo(cx+w/2,by);x.fill()};
+ arch(X,Y-26*s,56*s,104*s);[-1,1].forEach(k=>{arch(X+k*82*s,Y-26*s,30*s,44*s);arch(X+k*82*s,Y-84*s,30*s,44*s)});
+ x.strokeStyle='rgba(200,180,120,.9)';x.lineWidth=3*s;x.beginPath();x.moveTo(X,Y-322*s);x.lineTo(X,Y-346*s);x.stroke()}
+function mapIndia(x,X,Y,s,col){x.fillStyle=col;x.beginPath();const pts=[[0,-200],[30,-190],[45,-165],[35,-140],[60,-120],[95,-110],[130,-100],[165,-95],[200,-90],[235,-95],[260,-110],[290,-115],[300,-95],[280,-80],[265,-60],[250,-70],[235,-60],[215,-65],[200,-45],[185,-30],[160,-10],[135,10],[115,30],[95,60],[75,100],[55,140],[35,175],[20,195],[5,175],[-10,140],[-25,100],[-40,50],[-50,10],[-65,-5],[-95,0],[-115,-10],[-100,-30],[-120,-40],[-110,-60],[-85,-70],[-70,-95],[-50,-110],[-40,-140],[-20,-160],[-15,-185]];pts.forEach(([a,b],i)=>i?x.lineTo(X+a*s,Y+b*s):x.moveTo(X+a*s,Y+b*s));x.closePath();x.fill()}
+function wheat(x,X,Y,h,col,t=0,sway=0){x.strokeStyle=col;x.lineWidth=3;x.beginPath();x.moveTo(X,Y);const tx=X+Math.sin(t*1.5+X)*sway;x.quadraticCurveTo(X,Y-h*.6,tx,Y-h);x.stroke();x.fillStyle=col;for(let i=0;i<5;i++){x.beginPath();x.ellipse(tx-4,Y-h+8+i*7,4,7,-.5,0,7);x.ellipse(tx+4,Y-h+8+i*7,4,7,.5,0,7);x.fill()}}
+function fish(x,X,Y,s,col,a=1){x.globalAlpha=a;x.fillStyle=col;x.beginPath();x.ellipse(X,Y,22*s,10*s,0,0,7);x.fill();x.beginPath();x.moveTo(X+18*s,Y);x.lineTo(X+34*s,Y-10*s);x.lineTo(X+34*s,Y+10*s);x.fill();x.fillStyle='#fff';x.beginPath();x.arc(X-12*s,Y-2*s,2.5*s,0,7);x.fill();x.globalAlpha=1}
+function turbine(x,X,Y,h,t){x.strokeStyle='#e8ecf5';x.lineWidth=5;x.beginPath();x.moveTo(X,Y);x.lineTo(X,Y-h);x.stroke();x.save();x.translate(X,Y-h);x.rotate(t*2.2);x.fillStyle='#f3f5fb';for(let i=0;i<3;i++){x.rotate(Math.PI*2/3);x.beginPath();x.ellipse(0,-34,6,34,0,0,7);x.fill()}x.restore();x.fillStyle='#cfd5e4';x.beginPath();x.arc(X,Y-h,6,0,7);x.fill()}
+function solar(x,X,Y,s){x.fillStyle='#1f3c88';x.save();x.translate(X,Y);x.transform(1,0,-.35,1,0,0);x.fillRect(0,0,90*s,40*s);x.strokeStyle='#8fb0ff';x.lineWidth=1;for(let i=1;i<4;i++){x.beginPath();x.moveTo(i*22.5*s,0);x.lineTo(i*22.5*s,40*s);x.stroke()}x.beginPath();x.moveTo(0,20*s);x.lineTo(90*s,20*s);x.stroke();x.restore();x.fillStyle='#596079';x.fillRect(X+20*s,Y+40*s,6,24*s)}
+function bag(x,X,Y,s,lbl,col='#e9e3cf'){x.fillStyle=col;rr(x,X-40*s,Y-55*s,80*s,110*s,12*s);x.fill();x.fillStyle='#1f9d55';x.fillRect(X-40*s,Y-12*s,80*s,26*s);T(x,lbl,X,Y+1*s,16*s,'#fff','center')}
+function icon(x,k,X,Y,s=1){x.save();x.translate(X,Y);x.scale(s,s);x.fillStyle='#fff';x.strokeStyle='#fff';x.lineWidth=5;
+ if(k==='bag')bag(x,0,0,.7,'NPK');
+ if(k==='battery'){rr(x,-34,-22,62,44,6);x.stroke();x.fillRect(30,-9,8,18);x.fillRect(-26,-14,24,28)}
+ if(k==='steel'){x.fillRect(-36,-8,72,16);x.fillRect(-28,-26,56,14);x.fillRect(-20,10,40,16)}
+ if(k==='soap'){rr(x,-24,-14,48,46,10);x.fill();x.fillRect(-8,-30,16,18);x.fillStyle='#141a3c';x.beginPath();x.arc(0,10,8,0,7);x.fill()}
+ if(k==='paint'){x.fillRect(-28,-20,56,46);x.beginPath();x.moveTo(-28,-20);x.quadraticCurveTo(0,-44,28,-20);x.stroke();x.fillStyle='#e07a10';x.fillRect(-28,-4,56,14)}
+ if(k==='fibre'){for(let i=-2;i<=2;i++){x.beginPath();x.moveTo(-30,i*9);x.bezierCurveTo(-10,i*9-12,10,i*9+12,30,i*9);x.stroke()}}
+ x.restore()}
+function scale(x,X,Y,ang,l,r){x.strokeStyle='#e8ecf5';x.fillStyle='#e8ecf5';x.lineWidth=6;x.beginPath();x.moveTo(X,Y);x.lineTo(X,Y-170);x.stroke();x.fillRect(X-50,Y,100,10);x.save();x.translate(X,Y-170);x.rotate(ang);x.beginPath();x.moveTo(-190,0);x.lineTo(190,0);x.stroke();
+ [[-190,l,'#2ca58d'],[190,r,'#e07a10']].forEach(([px,lb,c])=>{x.save();x.translate(px,0);x.rotate(-ang);x.lineWidth=2;x.beginPath();x.moveTo(0,0);x.lineTo(-60,90);x.moveTo(0,0);x.lineTo(60,90);x.stroke();x.fillStyle=c;x.beginPath();x.ellipse(0,92,78,14,0,0,7);x.fill();T(x,lb[0],0,60,20,'#fff','center');T(x,lb[1],0,124,17,'#c9cdf0','center',600,'Source Sans 3');x.restore()});x.restore();x.fillStyle='#e8ecf5';x.beginPath();x.arc(X,Y-170,10,0,7);x.fill()}
+function title(x,s,sub,p){const a=inA(p,.02,.12);x.globalAlpha=a;T(x,s,48,58,36,'#fff');if(sub)T(x,sub,48,98,20,'rgba(255,255,255,.85)','left',600,'Source Sans 3');x.globalAlpha=1}
+function phBar(x,X,Y,w,v){const g=x.createLinearGradient(X,0,X+w,0);[[0,'#d7191c'],[.3,'#f88d2b'],[.45,'#fee050'],[.5,'#5cc05a'],[.7,'#2b83ba'],[1,'#4a1670']].forEach(([o,c])=>g.addColorStop(o,c));x.fillStyle=g;rr(x,X,Y,w,22,11);x.fill();for(let i=0;i<=14;i+=2)T(x,String(i),X+i/14*w,Y+40,15,'#c9cdf0','center',600,'Source Sans 3');const mx=X+v/14*w;x.fillStyle='#fff';x.beginPath();x.moveTo(mx,Y-4);x.lineTo(mx-10,Y-22);x.lineTo(mx+10,Y-22);x.fill();T(x,'pH '+v.toFixed(1),mx,Y-38,20,'#fff','center')}
+
+
+function coral(x,X,Y,s,col,t){x.strokeStyle=col;x.lineCap='round';x.lineWidth=7*s;const br=(a,b,l,an,d)=>{if(d>3)return;const c=a+Math.cos(an)*l,e=b-Math.sin(an)*l;x.beginPath();x.moveTo(a,b);x.lineTo(c,e);x.stroke();br(c,e,l*.72,an+.45+Math.sin(t+d)*.03,d+1);br(c,e,l*.72,an-.45,d+1)};br(X,Y,46*s,Math.PI/2,0);x.lineCap='butt'}
+function turtle(x,X,Y,s){x.fillStyle='#4f8a5b';x.beginPath();x.ellipse(X,Y,40*s,26*s,0,0,7);x.fill();x.fillStyle='#6fae79';x.beginPath();x.ellipse(X+46*s,Y-4*s,14*s,10*s,0,0,7);x.fill();[[-20,-24],[20,-24],[-20,24],[20,24]].forEach(([a,b])=>{x.beginPath();x.ellipse(X+a*s,Y+b*s,16*s,7*s,b<0?-.5:.5,0,7);x.fill()});x.fillStyle='#3d6f48';for(let i=-1;i<=1;i++){x.beginPath();x.arc(X+i*16*s,Y-2*s,8*s,0,7);x.fill()}}
+function plasticBag(x,X,Y,s,a){x.globalAlpha=a;x.fillStyle='rgba(245,245,255,.85)';x.beginPath();x.moveTo(X-20*s,Y-30*s);x.quadraticCurveTo(X-34*s,Y+10*s,X-14*s,Y+34*s);x.lineTo(X+18*s,Y+34*s);x.quadraticCurveTo(X+36*s,Y+8*s,X+20*s,Y-30*s);x.lineTo(X+10*s,Y-30*s);x.lineTo(X+8*s,Y-44*s);x.lineTo(X-8*s,Y-44*s);x.lineTo(X-10*s,Y-30*s);x.closePath();x.fill();x.globalAlpha=1}
+function bottle(x,X,Y,s,col='rgba(150,210,255,.85)'){x.fillStyle=col;rr(x,X-14*s,Y-40*s,28*s,70*s,8*s);x.fill();x.fillRect(X-6*s,Y-54*s,12*s,16*s);x.fillStyle='#2f6fdb';x.fillRect(X-7*s,Y-60*s,14*s,7*s)}
+function can(x,X,Y,s){const g=x.createLinearGradient(X-14*s,0,X+14*s,0);g.addColorStop(0,'#9aa3b5');g.addColorStop(.5,'#e8ecf5');g.addColorStop(1,'#8a93a5');x.fillStyle=g;rr(x,X-14*s,Y-24*s,28*s,48*s,4*s);x.fill();x.fillStyle='#d64545';x.fillRect(X-14*s,Y-8*s,28*s,14*s)}
+
+/* ---------- VIDEO: Earth's balancing act ---------- */
+const CARB={title:'Earth’s balancing act: the carbon cycle',scenes:[
+ {d:9,n:'Carbon on the move',c:'Carbon constantly moves between the air, living things, the oceans and rocks. Plants take in carbon dioxide for photosynthesis; respiration and decay return it. For thousands of years these flows were almost balanced.',f:(x,p,t)=>{sky(x,'#8ec5f0','#dff0ff');x.fillStyle='#ffd166';x.beginPath();x.arc(820,90,40,0,7);x.fill();
+  x.fillStyle='#5c9e55';x.fillRect(0,380,520,160);x.fillStyle='#2f7fbf';x.fillRect(520,380,440,160);
+  for(let i=0;i<6;i++){const X=60+i*75;x.fillStyle='#6b4a2b';x.fillRect(X-5,330,10,52);x.fillStyle='#2f7d3a';x.beginPath();x.arc(X,320,30,0,7);x.arc(X-18,334,20,0,7);x.arc(X+18,334,20,0,7);x.fill()}
+  [[200,'down','photosynthesis'],[420,'up','respiration & decay'],[700,'down','dissolving'],[840,'up','release']].forEach(([X,d,l],i)=>{const a=inA(p,.1+i*.12);x.globalAlpha=a;const ph=(t*.35+i*.25)%1,y=d==='down'?lerp(150,300,ph):lerp(300,150,ph);chip(x,'CO₂',X,y,'rgba(255,255,255,.95)','#141a3c',20,'center');T(x,l,X,X<520?400:410,17,X<520?'#fff':'#e8f3ff','center',600,'Source Sans 3');x.globalAlpha=1});
+  title(x,'Earth’s carbon cycle','Carbon flows between air, life, oceans and rocks',p)}},
+ {d:10,n:'Ocean equilibrium',c:'At the sea surface, carbon dioxide dissolves and escapes at the same time: a dynamic equilibrium. In the water some dissolved CO₂ reacts to form hydrogen ions and hydrogencarbonate ions.',f:(x,p,t)=>{sky(x,'#9fd3f5','#d9eefc');x.fillStyle='#1f6fa8';x.fillRect(0,270,W,270);x.fillStyle='rgba(255,255,255,.25)';for(let i=0;i<12;i++){x.beginPath();x.ellipse(40+i*80+Math.sin(t+i)*8,272,30,4,0,0,7);x.fill()}
+  for(let i=0;i<12;i++){const dn=i%2===0,ph=(t*.3+i*.083)%1;const X=60+i*75,Y=dn?lerp(150,390,ph):lerp(390,150,ph);x.globalAlpha=Math.sin(ph*Math.PI);atom(x,X,Y,13,'#555b6e','C');atom(x,X-18,Y,9,'#d64545');atom(x,X+18,Y,9,'#d64545');T(x,dn?'↓':'↑',X+32,Y,22,'#fff','left');x.globalAlpha=1}
+  x.globalAlpha=inA(p,.15);chip(x,'CO₂(g) ⇌ CO₂(aq)',560,200,'#fff','#141a3c',24);x.globalAlpha=inA(p,.5);chip(x,'CO₂ + H₂O ⇌ H⁺ + HCO₃⁻',480,470,'rgba(10,30,60,.85)','#fff',24);x.globalAlpha=1;
+  title(x,'A dynamic equilibrium at the sea surface','Dissolving and escaping happen at equal rates',p)}},
+ {d:10,n:'Fossil fuels',c:'Burning coal, oil and gas releases carbon that was locked away for millions of years. Atmospheric CO₂ has risen from about 280 parts per million before industrialisation to over 420 ppm today.',f:(x,p,t)=>{sky(x,'#9a9da8','#d9c7a8');x.fillStyle='#5f5c58';x.fillRect(0,410,W,130);factory(x,60,410,1.1,t);factory(x,300,410,.8,t+2);factory(x,500,410,1,t+1);
+  rr(x,640,120,280,170,22);x.fillStyle='rgba(10,13,28,.82)';x.fill();const v=Math.round(lerp(280,421,inA(p,.15,.6)));T(x,v+' ppm',780,190,48,v>400?'#ffd166':'#fff','center');T(x,'CO₂ in the atmosphere',780,240,19,'#c9cdf0','center',600,'Source Sans 3');
+  title(x,'The balance tips','Fossil carbon returns to the air',p)}},
+ {d:10,n:'Acidifying oceans',c:'The oceans have absorbed roughly a quarter of the CO₂ released by human activity. Surface-ocean pH has fallen by about 0.1 since the 1800s, making it harder for corals and shellfish to build calcium carbonate.',f:(x,p,t)=>{const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#1b6aa5');g.addColorStop(1,'#0a2a4a');x.fillStyle=g;x.fillRect(0,0,W,H);x.fillStyle='#c9b48a';x.fillRect(0,470,W,70);
+  const fadeC=inA(p,.35,.5);[[120,'#ff7f6e'],[260,'#ffb84d'],[420,'#e86fb0'],[580,'#ff7f6e'],[740,'#ffb84d']].forEach(([X,c],i)=>{const r=parseInt(c.slice(1,3),16),gg=parseInt(c.slice(3,5),16),b=parseInt(c.slice(5,7),16);coral(x,X,475,1+(i%2)*.2,`rgb(${lerp(r,240,fadeC)|0},${lerp(gg,240,fadeC)|0},${lerp(b,235,fadeC)|0})`,t)});
+  for(let i=0;i<14;i++){x.fillStyle='rgba(255,255,255,.35)';const ph=(t*.25+i/14)%1;x.beginPath();x.arc(40+i*66,470-ph*440,3,0,7);x.fill()}
+  rr(x,600,110,320,140,20);x.fillStyle='rgba(10,13,28,.75)';x.fill();T(x,'pH '+lerp(8.2,8.1,inA(p,.2,.5)).toFixed(2),760,160,40,'#ffd166','center');T(x,'surface ocean: down about 0.1',760,210,18,'#fff','center',600,'Source Sans 3');
+  x.globalAlpha=inA(p,.5);chip(x,'oceans absorb ≈ ¼ of our CO₂',60,300,'#fff','#141a3c',20);x.globalAlpha=1;
+  title(x,'More CO₂ in, lower pH','Coral reefs and shellfish feel the change',p)}},
+ {d:10,n:'Science responds',c:'Science offers several responses: replacing fossil-fuel electricity with solar and wind, planting forests, and capturing CO₂ from power stations to store it deep underground.',f:(x,p,t)=>{sky(x,'#2f6f9e','#9cc9e3');x.fillStyle='#8fb46a';x.fillRect(0,330,W,40);x.fillStyle='#a3825a';x.fillRect(0,370,W,170);x.fillStyle='#8a6a48';x.fillRect(0,450,W,90);
+  solar(x,40,270,1);turbine(x,240,330,190,t);turbine(x,320,330,150,t+1);
+  for(let i=0;i<5;i++){const gr=inA(p,.15+i*.08,.2);const X=420+i*40;x.fillStyle='#6b4a2b';x.fillRect(X-3,330-30*gr,6,30*gr);x.fillStyle='#2f7d3a';x.beginPath();x.arc(X,322-30*gr,16*gr+1,0,7);x.fill()}
+  x.fillStyle='#3b3f52';x.fillRect(720,190,40,140);smoke(x,740,190,t,'rgba(230,230,230,A)',4,.5);x.strokeStyle='#555';x.lineWidth=10;x.beginPath();x.moveTo(760,300);x.lineTo(820,300);x.lineTo(820,500);x.stroke();
+  for(let i=0;i<10;i++){const ph=(t*.4+i/10)%1;x.fillStyle='#e0b52a';x.beginPath();x.arc(820,lerp(300,500,ph),5,0,7);x.fill()}T(x,'CO₂ stored in rock',820,520,16,'#fff','center',600,'Source Sans 3');
+  T(x,'renewables',140,360,17,'#141a3c','center',600,'Source Sans 3');T(x,'reforestation',500,360,17,'#141a3c','center',600,'Source Sans 3');T(x,'carbon capture',740,170,17,'#141a3c','center',600,'Source Sans 3');
+  title(x,'Science responds','Cut emissions, absorb more carbon',p)}},
+ {d:9,n:'Weighing choices',c:'Cutting emissions quickly protects oceans and climate, but changing energy systems costs money and affects jobs in fossil-fuel industries. How should these be balanced?',f:(x,p,t)=>{sky(x,'#141a3c','#24305e');const a=Math.sin(t*1.1)*.1;scale(x,480,470,a,['Cut emissions fast','healthier oceans & climate'],['Costs & jobs','fossil-fuel industries']);title(x,'How fast should we act?','Weigh the evidence, then decide',p)}}]};
+
+/* ---------- VIDEO: Mine, rust, recycle ---------- */
+const MET={title:'Mine, rust, recycle: metals and redox',scenes:[
+ {d:9,n:'Finite ores',c:'Metals come from ores dug from the Earth’s crust. Ores are finite: once used, they are not replaced. The more reactive a metal, the harder and more energy-hungry it is to extract.',f:(x,p,t)=>{sky(x,'#d9a56a','#f3d9b1');for(let i=0;i<5;i++){x.fillStyle=['#8a5a35','#9b6740','#ab7449','#b98154','#c78e5f'][i];x.beginPath();x.moveTo(80+i*50,300+i*45);x.lineTo(880-i*50,300+i*45);x.lineTo(880-i*50,540);x.lineTo(80+i*50,540);x.fill()}
+  const tx=(t*60)%700+120;x.fillStyle='#ffd166';rr(x,tx,268,80,32,6);x.fill();x.fillStyle='#2a2f45';x.beginPath();x.arc(tx+18,302,9,0,7);x.arc(tx+64,302,9,0,7);x.fill();x.fillStyle='#7a4a2b';x.beginPath();x.arc(tx+30,268,14,Math.PI,0);x.arc(tx+52,268,12,Math.PI,0);x.fill();
+  x.globalAlpha=inA(p,.3);chip(x,'ores are finite',600,150,'#fff','#141a3c',22);x.globalAlpha=1;title(x,'Metals come from ores','An open-pit mine',p)}},
+ {d:10,n:'Extraction',c:'Iron is extracted by reducing its oxide with carbon in a blast furnace. Aluminium is too reactive for that, so it is extracted by electrolysis, which uses enormous amounts of electricity.',f:(x,p,t)=>{sky(x,'#1c2342','#2c355f');
+  x.fillStyle='#5a5f75';x.beginPath();x.moveTo(140,460);x.lineTo(180,170);x.lineTo(280,170);x.lineTo(320,460);x.fill();const g=x.createLinearGradient(0,300,0,460);g.addColorStop(0,'rgba(255,140,40,.2)');g.addColorStop(1,'rgba(255,90,30,.95)');x.fillStyle=g;x.beginPath();x.moveTo(170,300);x.lineTo(290,300);x.lineTo(310,450);x.lineTo(150,450);x.fill();
+  T(x,'blast furnace: iron',230,500,20,'#fff','center');T(x,'reduction with carbon',230,526,16,'#c9cdf0','center',600,'Source Sans 3');
+  rr(x,560,300,300,150,12);x.fillStyle='#3d4466';x.fill();x.fillStyle='rgba(255,180,80,.6)';x.fillRect(575,340,270,95);x.fillStyle='#222';x.fillRect(620,240,24,180);x.fillRect(780,240,24,180);
+  x.fillStyle='#ffd166';x.beginPath();x.moveTo(710,160+Math.sin(t*8)*3);x.lineTo(680,220);x.lineTo(705,220);x.lineTo(690,270);x.lineTo(740,200);x.lineTo(714,200);x.lineTo(734,160);x.fill();
+  T(x,'electrolysis: aluminium',710,500,20,'#fff','center');T(x,'huge electricity demand',710,526,16,'#c9cdf0','center',600,'Source Sans 3');title(x,'Reactivity decides the method','',p)}},
+ {d:10,n:'Rust',c:'Iron rusts when it is exposed to both water and oxygen. Iron is oxidised to form hydrated iron(III) oxide. Studies estimate that corrosion costs the world economy roughly 3 % of global GDP each year.',f:(x,p,t)=>{sky(x,'#87a7c7','#c9d8e6');x.fillStyle='#3a6f9a';x.fillRect(0,430,W,110);
+  x.fillStyle='#6d7a8a';x.fillRect(80,240,800,28);for(let i=0;i<9;i++){x.fillRect(100+i*95,268,14,170)}x.strokeStyle='#6d7a8a';x.lineWidth=6;for(let i=0;i<8;i++){x.beginPath();x.moveTo(107+i*95,268);x.lineTo(202+i*95,180);x.lineTo(202+i*95,240);x.stroke()}x.fillRect(80,172,800,14);
+  const r=inA(p,.15,.7);const rnd=seeded(9);for(let i=0;i<60;i++){const X=80+rnd()*800,Y=172+rnd()*270;x.fillStyle=`rgba(${160+rnd()*30|0},${70+rnd()*30|0},30,${r*.85})`;x.beginPath();x.arc(X,Y,4+rnd()*10*r,0,7);x.fill()}
+  for(let i=0;i<8;i++){const ph=(t*.6+i/8)%1;x.fillStyle='rgba(180,220,255,.8)';x.beginPath();x.ellipse(120+i*100,lerp(60,240,ph),3,6,0,0,7);x.fill()}
+  x.globalAlpha=inA(p,.3);chip(x,'iron + water + oxygen → rust',300,110,'#fff','#141a3c',22);x.globalAlpha=1;title(x,'Corrosion: a redox reaction','',p)}},
+ {d:10,n:'Fighting rust',c:'Paint and oil form a barrier that keeps out water and oxygen. Galvanising coats iron with zinc, a more reactive metal, which is oxidised instead of the iron, even if the coating is scratched.',f:(x,p,t)=>{sky(x,'#20304f','#33476e');
+  rr(x,90,200,320,220,18);x.fillStyle='#d64545';x.fill();x.fillStyle='rgba(255,255,255,.2)';x.fillRect(90,250,320,10);T(x,'paint: a barrier',250,460,22,'#fff','center');
+  for(let i=0;i<6;i++){const ph=(t*.5+i/6)%1;const y=lerp(80,190,ph);x.fillStyle='rgba(180,220,255,.85)';x.beginPath();x.arc(130+i*50,y,6,0,7);x.fill();if(ph>.9){T(x,'✕',130+i*50,192,18,'#ffd166','center')}}
+  x.fillStyle='#9aa3b5';x.beginPath();x.moveTo(560,220);x.lineTo(820,220);x.lineTo(790,420);x.lineTo(590,420);x.fill();x.strokeStyle='#cfd5e4';x.lineWidth=5;x.beginPath();x.ellipse(690,220,130,18,0,0,7);x.stroke();
+  x.strokeStyle='#5a6070';x.lineWidth=3;x.beginPath();x.moveTo(640,300);x.lineTo(700,330);x.stroke();
+  for(let i=0;i<4;i++){const ph=(t*.6+i/4)%1;atom(x,700+ph*60,330-ph*40,9,'#8d939c','e⁻','#141a3c')}
+  T(x,'galvanised: zinc corrodes first',690,460,22,'#fff','center');title(x,'Protecting iron','',p)}},
+ {d:10,n:'Recycle',c:'Recycling aluminium cans uses only about 5 % of the energy needed to extract new aluminium from ore. Recycling also conserves finite ores and reduces mining waste.',f:(x,p,t)=>{sky(x,'#0d6467','#063335');
+  for(let i=0;i<6;i++){const ph=(t*.25+i/6)%1;const X=lerp(80,420,ph),Y=300-Math.sin(ph*Math.PI)*120;can(x,X,Y,1)}
+  rr(x,420,250,120,150,14);x.fillStyle='#2f7d3a';x.fill();T(x,'♻',480,330,56,'#fff','center');
+  rr(x,600,120,300,150,20);x.fillStyle='rgba(10,13,28,.7)';x.fill();T(x,Math.round(lerp(0,95,inA(p,.2,.5)))+' %',750,180,52,'#ffd166','center');T(x,'energy saved (aluminium)',750,232,19,'#fff','center',600,'Source Sans 3');
+  can(x,760,400,1.6);title(x,'Close the loop','',p)}},
+ {d:10,n:'E-waste',c:'Old phones and computers contain copper, gold and silver. India is one of the world’s largest producers of e-waste. Informal recycling by burning cables or using acid baths releases toxic fumes; regulated recycling recovers metals far more safely.',f:(x,p,t)=>{sky(x,'#3a3f55','#6a6f85');x.fillStyle='#4a4d5c';x.fillRect(0,420,W,120);
+  for(let i=0;i<6;i++){x.fillStyle='#1f6f4a';rr(x,60+i*60,360-i%2*20,50,70,4);x.fill();x.fillStyle='#ffd166';for(let j=0;j<4;j++)x.fillRect(66+i*60,370-i%2*20+j*14,38,3)}
+  x.fillStyle='#ff9b3d';x.beginPath();x.moveTo(250,420);x.quadraticCurveTo(240,380+Math.sin(t*8)*6,255,350);x.quadraticCurveTo(270,390,250,420);x.fill();smoke(x,255,350,t,'rgba(40,40,45,A)',7,.6);T(x,'informal: toxic fumes',240,470,19,'#fff','center');
+  rr(x,560,230,320,190,16);x.fillStyle='#e8ecf5';x.fill();x.fillStyle='#2f6fdb';x.fillRect(560,230,320,40);T(x,'regulated recycling',720,252,20,'#fff','center');[['Cu','#c27443'],['Au','#e0b52a'],['Ag','#d6d9de']].forEach(([l,c],i)=>atom(x,630+i*90,350,30,c,l,'#141a3c'));
+  x.globalAlpha=inA(p,.4);chip(x,'India: one of the largest e-waste producers',300,130,'rgba(20,26,60,.9)','#fff',20);x.globalAlpha=1;title(x,'Hidden metals in e-waste','How do we close the loop?',p)}}]};
+
+/* ---------- VIDEO: A lasting legacy ---------- */
+const PLA={title:'A lasting legacy: plastics and the environment',scenes:[
+ {d:9,n:'From crude oil',c:'Naphtha from the fractional distillation of crude oil is cracked to make ethene. Thousands of ethene molecules join by addition polymerisation to form long chains of poly(ethene).',f:(x,p,t)=>{sky(x,'#20304f','#3a4f7a');x.fillStyle='#596079';x.fillRect(80,140,60,320);for(let i=1;i<6;i++){x.fillStyle='#8790aa';x.fillRect(70,140+i*50,80,6)}T(x,'refinery',110,490,18,'#fff','center',600,'Source Sans 3');
+  arrow(x,170,300,260,300,'#ffd166',5);const m=inA(p,.25,.55);const n=8;for(let i=0;i<n;i++){const sx=300+(i%4)*70,sy=230+Math.floor(i/4)*110,ex=300+i*70,ey=300;const X=lerp(sx,ex,m),Y=lerp(sy,ey,m);atom(x,X-12,Y,14,'#555b6e');atom(x,X+12,Y,14,'#555b6e');if(m<.95){x.strokeStyle='#fff';x.lineWidth=2;x.beginPath();x.moveTo(X-12,Y-4);x.lineTo(X+12,Y-4);x.moveTo(X-12,Y+4);x.lineTo(X+12,Y+4);x.stroke()}}
+  if(m>.95){x.strokeStyle='#fff';x.lineWidth=3;x.beginPath();x.moveTo(288,300);x.lineTo(300+7*70+12,300);x.stroke();T(x,'poly(ethene)',560,370,26,'#ffd166','center')}else T(x,'ethene, C₂H₄',440,450,22,'#fff','center');
+  title(x,'From oil to plastic','Addition polymerisation',p)}},
+ {d:9,n:'Everywhere',c:'Plastics are light, cheap, waterproof and durable, so they are used for packaging, pipes, clothing fibres, electronics and medical equipment.',f:(x,p,t)=>{sky(x,'#c96a1f','#f0b45a');bottle(x,180,320,2);plasticBag(x,380,320,2,1);x.fillStyle='#8d939c';rr(x,500,260,220,36,18);x.fill();T(x,'pipe',610,320,18,'#141a3c','center',600,'Source Sans 3');x.fillStyle='#2a2f45';rr(x,760,220,110,180,16);x.fill();x.fillStyle='#5a7dd6';rr(x,770,236,90,140,8);x.fill();
+  ['light','cheap','waterproof','durable'].forEach((l,i)=>{x.globalAlpha=inA(p,.15+i*.15);chip(x,l,80+i*210,470,'#141a3c','#fff',22);x.globalAlpha=1});title(x,'Why plastic is everywhere','',p)}},
+ {d:10,n:'A lasting problem',c:'The strong bonds that make plastics durable also stop them biodegrading. Discarded plastic breaks into microplastics that spread through oceans and food chains. Globally, only about 9 % of plastic waste is recycled.',f:(x,p,t)=>{const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#2a86c4');g.addColorStop(1,'#0c3456');x.fillStyle=g;x.fillRect(0,0,W,H);
+  for(let i=0;i<6;i++)plasticBag(x,100+i*150+Math.sin(t+i)*14,220+(i%3)*80,1,.8);turtle(x,lerp(980,560,inA(p,.1,.8)),400,1.4);
+  for(let i=0;i<60;i++){const rnd=seeded(i+1);x.fillStyle=['#ff7f6e','#ffd166','#9fd3ff','#fff'][i%4];x.globalAlpha=.8;x.fillRect(rnd()*W,300+((rnd()*240+t*10)%240),3,3);x.globalAlpha=1}
+  rr(x,600,100,320,130,20);x.fillStyle='rgba(10,13,28,.8)';x.fill();T(x,'≈ 9 %',760,150,46,'#ffd166','center');T(x,'of plastic waste recycled globally',760,200,17,'#fff','center',600,'Source Sans 3');title(x,'Built to last, so it lasts','',p)}},
+ {d:9,n:'India acts',c:'From 1 July 2022, India banned a list of identified single-use plastic items, including plastic cutlery, straws and earbuds with plastic sticks.',f:(x,p,t)=>{sky(x,'#1d4fb0','#0f2c6a');mapIndia(x,170,300,.85,'#ffb84d');
+  [['straw',520],['cutlery',660],['earbuds',800]].forEach(([l,X],i)=>{const a=inA(p,.15+i*.15);x.globalAlpha=a;rr(x,X-55,200,110,150,16);x.fillStyle='rgba(255,255,255,.95)';x.fill();
+   x.strokeStyle='#2f6fdb';x.lineWidth=6;if(l==='straw'){x.beginPath();x.moveTo(X-10,330);x.lineTo(X+5,230);x.lineTo(X+25,220);x.stroke()}if(l==='cutlery'){x.beginPath();x.moveTo(X-15,330);x.lineTo(X-15,230);x.moveTo(X+15,330);x.lineTo(X+15,250);x.stroke();x.beginPath();x.ellipse(X+15,240,8,14,0,0,7);x.stroke()}if(l==='earbuds'){x.beginPath();x.moveTo(X-30,320);x.lineTo(X+30,230);x.stroke();x.fillStyle='#fff';x.strokeStyle='#ccc';x.lineWidth=2;x.beginPath();x.ellipse(X-30,320,8,12,0,0,7);x.ellipse(X+30,230,8,12,0,0,7);x.fill();x.stroke()}
+   x.strokeStyle='#d64545';x.lineWidth=8;x.beginPath();x.moveTo(X-40,215);x.lineTo(X+40,335);x.stroke();T(x,l,X,380,18,'#fff','center',600,'Source Sans 3');x.globalAlpha=1});
+  x.globalAlpha=inA(p,.6);chip(x,'Ban from 1 July 2022',560,460,'#ffd166','#141a3c',22);x.globalAlpha=1;title(x,'India acts on single-use plastic','',p)}},
+ {d:10,n:'Science solutions',c:'Mechanical recycling turns PET bottles into flakes and then fibres for clothing. Chemical recycling breaks plastics back into small molecules. Bioplastics such as PLA are made from plant sugars, but most biodegrade only in industrial composting conditions.',f:(x,p,t)=>{sky(x,'#0d6467','#063335');bottle(x,120,300,1.6);arrow(x,170,300,250,300,'#fff',4);for(let i=0;i<12;i++){x.fillStyle='rgba(150,210,255,.9)';x.fillRect(270+(i%4)*16,270+Math.floor(i/4)*16,10,10)}arrow(x,350,300,420,300,'#fff',4);
+  x.fillStyle='#e8ecf5';x.beginPath();x.moveTo(450,240);x.lineTo(490,220);x.lineTo(530,220);x.lineTo(570,240);x.lineTo(555,270);x.lineTo(540,262);x.lineTo(540,360);x.lineTo(480,360);x.lineTo(480,262);x.lineTo(465,270);x.fill();T(x,'fibres',510,390,18,'#fff','center',600,'Source Sans 3');
+  wheat(x,700,380,120,'#d9b54a',t,4);wheat(x,730,380,110,'#d9b54a',t,4);arrow(x,760,320,820,320,'#fff',4);rr(x,830,270,100,90,12);x.fillStyle='#8fd18f';x.fill();T(x,'PLA',880,315,26,'#141a3c','center');
+  x.globalAlpha=inA(p,.55);chip(x,'PLA: industrial composting needed',560,470,'#fff','#141a3c',20);x.globalAlpha=1;title(x,'Science solutions','',p)}},
+ {d:9,n:'Your call',c:'Plastics bring convenience and low cost, but persist for centuries when thrown away. Which mix of reducing, redesigning and recycling is the best response?',f:(x,p,t)=>{sky(x,'#141a3c','#24305e');scale(x,480,470,Math.sin(t*1.1)*.1,['Oceans & health','pollution lasts centuries'],['Convenience & cost','cheap, light, useful']);title(x,'Reduce, redesign, recycle?','Weigh the evidence, then decide',p)}}]};
+/* ---------- player ---------- */
+const VIDS={carbon:CARB,metals:MET,plastic:PLA};
+function player(el,V){const tot=V.scenes.reduce((s,c)=>s+c.d,0);let t=0,play=false,narr=false,last=-1;const starts=[];V.scenes.reduce((s,c)=>{starts.push(s);return s+c.d},0);
+ const fmt=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
+ el.innerHTML=`<div class="vtop"><span class="tag">Case-study video</span><h3>${V.title}</h3><p>${tot} seconds · ${V.scenes.length} chapters · animated for this paper</p></div><div class="vstage"><div class="vc"></div><button class="vbig" aria-label="Play">▶</button></div><div class="vcap" aria-live="polite"></div><div class="vctl"><button data-p>Play</button><input type="range" min="0" max="${tot}" step="0.1" value="0" aria-label="Seek"><time>0:00 / ${fmt(tot)}</time><button data-n>Narration: off</button><button data-f>Full screen</button></div><div class="chap">${V.scenes.map((s,i)=>`<button data-c="${i}">${i+1}. ${s.n}</button>`).join('')}</div><p class="vnote">Captions are the narration. Press play, pause any time, or jump to a chapter.</p>`;
+ const cv=mkCanvas(el.querySelector('.vc'),W,H,draw);const big=el.querySelector('.vbig'),pb=el.querySelector('[data-p]'),sk=el.querySelector('input'),tm=el.querySelector('time'),cap=el.querySelector('.vcap'),nb=el.querySelector('[data-n]');
+ function idx(){let i=0;while(i<starts.length-1&&t>=starts[i+1])i++;return i}
+ function speak(i){if(!narr||!('speechSynthesis' in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(V.scenes[i].c.replace(/₂/g,'2').replace(/₃/g,'3').replace(/₄/g,'4').replace(/ₓ/g,'x').replace(/km²/g,'square kilometres'));u.lang='en-IN';u.rate=1.02;speechSynthesis.speak(u)}catch(e){}}
+ function draw(){const i=idx(),sc=V.scenes[i],p=clamp((t-starts[i])/sc.d,0,1);cv.begin();const x=cv.ctx;x.save();sc.f(x,p,t);x.restore();
+  const fo=Math.min(1,(t-starts[i])/.35,(starts[i]+sc.d-t)/.35);if(fo<1&&!(i===0&&t<.35)){x.fillStyle=`rgba(5,8,20,${1-clamp(fo,0,1)})`;x.fillRect(0,0,W,H)}
+  x.fillStyle='rgba(255,255,255,.25)';x.fillRect(0,H-5,W,5);x.fillStyle='#ff5a36';x.fillRect(0,H-5,W*t/tot,5);
+  if(i!==last){cap.textContent=sc.c;el.querySelectorAll('[data-c]').forEach((b,j)=>b.classList.toggle('on',j===i));if(play)speak(i);last=i}
+  sk.value=t;tm.textContent=`${fmt(t)} / ${fmt(tot)}`}
+ function setPlay(v){play=v;pb.textContent=v?'Pause':'Play';big.hidden=v;if(v){if(t>=tot-.05)t=0;last=-1}else{try{speechSynthesis.cancel()}catch(e){}}draw()}
+ pb.addEventListener('click',()=>setPlay(!play));big.addEventListener('click',()=>setPlay(true));
+ sk.addEventListener('input',()=>{t=+sk.value;last=-1;draw()});
+ nb.addEventListener('click',()=>{narr=!narr;nb.textContent='Narration: '+(narr?'on':'off');nb.classList.toggle('on',narr);if(narr&&play)speak(idx());else try{speechSynthesis.cancel()}catch(e){}});
+ el.querySelector('[data-f]').addEventListener('click',()=>{const st=el;try{(st.requestFullscreen||st.webkitRequestFullscreen).call(st)}catch(e){}});
+ el.querySelectorAll('[data-c]').forEach(b=>b.addEventListener('click',()=>{t=starts[+b.dataset.c]+.01;last=-1;if(!play)setPlay(true);else draw()}));
+ const a=animate(el,dt=>{if(!play)return;t+=dt;if(t>=tot){t=tot;setPlay(false)}draw()});
+ new IntersectionObserver(es=>{if(!es[0].isIntersecting&&play)setPlay(false)}).observe(el);
+ t=1.2;draw();t=0;last=-1;cap.textContent=V.scenes[0].c;el.querySelector('[data-c="0"]').classList.add('on');setTimeout(()=>{t=2.5;draw();t=0;sk.value=0;tm.textContent=`0:00 / ${fmt(tot)}`},400)}
+$$('[data-vid]').forEach(el=>{try{player(el,VIDS[el.dataset.vid])}catch(e){el.textContent='Video could not start: '+e.message}});
+window.PAPER.restoreHook();
+}
+</script>
+</body>
+</html>
